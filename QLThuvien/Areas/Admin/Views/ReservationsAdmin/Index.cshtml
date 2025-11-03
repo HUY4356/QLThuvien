@@ -1,0 +1,83 @@
+﻿@model IEnumerable<QLThuvien.Models.DatTruocSach>
+@{
+    ViewData["Title"] = "Duyệt đặt trước";
+    var status = (string)(ViewBag.Status ?? "pending");
+}
+<link rel="stylesheet" href="~/css/main.css" asp-append-version="true" />
+
+<div class="container" style="padding:2rem;">
+    <h2>Duyệt đặt trước</h2>
+
+    @if (TempData["Ok"] != null) { <div class="alert alert-success">@TempData["Ok"]</div> }
+    @if (TempData["Err"] != null) { <div class="alert alert-danger">@TempData["Err"]</div> }
+
+    <form class="form" method="get">
+        <div class="form-content">
+            <div class="form-group">
+                <label>Trạng thái</label>
+                <select name="status">
+                    <option value="pending" selected="@(status == "pending")">Chờ duyệt</option>
+                    @* <option value="open" selected="@(status == "open")">Đang chờ sách</option> *@
+                    <option value="fulfilled" selected="@(status == "fulfilled")">Đã mượn</option>
+                    <option value="cancelled" selected="@(status == "cancelled")">Đã hủy</option>
+                    <option value="all" selected="@(status == "all")">Tất cả</option>
+                </select>
+
+            </div>
+        </div>
+        <div class="form-actions">
+            <button class="btn-save" type="submit">Lọc</button>
+        </div>
+    </form>
+
+    <div class="table" style="margin-top:1rem;">
+        <table>
+            <thead>
+            <tr>
+                <th>Ngày đặt</th>
+                <th>Đầu sách</th>
+                <th>Người đặt</th>
+                <th>Trạng thái</th>
+                <th style="width:220px;"></th>
+            </tr>
+            </thead>
+            <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var r in Model)
+                {
+                    <tr>
+                        <td>@r.NgayDat</td>
+                        <td>@r.DanhMucSach?.TenSach </td>
+                        <td>@(r.User?.Fullname ?? r.User?.Email)</td>
+                        <td>@r.TrangThai</td>
+                        <td class="table-list">
+                            @if (r.TrangThai != "fulfilled" && r.TrangThai != "cancelled")
+                            {
+                                <form asp-area="Admin" asp-controller="ReservationsAdmin" asp-action="Approve" method="post" style="display:inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@r.Id" />
+                                    <button class="btn btn-save" type="submit">Duyệt & cho mượn</button>
+                                </form>
+                                <form asp-area="Admin" asp-controller="ReservationsAdmin" asp-action="Reject" method="post" style="display:inline;margin-left:8px;">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@r.Id" />
+                                    <button class="btn btn-cancel" type="submit">Hủy</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <span class="text-muted">—</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr><td colspan="5">Không có yêu cầu phù hợp bộ lọc.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,204 @@
+﻿@model IEnumerable<QLThuvien.Models.The>
+@{
+    ViewData["Title"] = "Quản lý thẻ thư viện";
+    var total = Model?.Count() ?? 0;
+
+    var extendUrl = Url.Action("ExtendMonths", "Cards", new { area = "Admin" });
+    var blockUrl = Url.Action("Block", "Cards", new { area = "Admin" });
+    var unlockUrl = Url.Action("Unlock", "Cards", new { area = "Admin" });
+    var createUrl = Url.Action("Create", "Cards", new { area = "Admin" });
+}
+
+@* Nếu main.css chưa nằm trong _Layout, có thể bật dòng dưới *@
+@* <link rel="stylesheet" href="~/admincss/main.css" asp-append-version="true" /> *@
+
+<main class="container">
+    <h2>@ViewData["Title"]</h2>
+
+    <!-- Thanh tìm kiếm + nút cấp thẻ -->
+    <div class="actions">
+        <input id="cardSearch" type="text" placeholder="🔍 Tìm theo mã thẻ hoặc người dùng...">
+        <a href="@createUrl" class="btn-add no-underline">+ Cấp thẻ</a>
+    </div>
+
+    <!-- FORM BÊN DƯỚI: Quản lý thẻ -->
+    <div id="cardForm" class="form hidden" style="margin-top:1.25rem;">
+        <h3>🛠️ Quản lý thẻ</h3>
+
+        <form id="manageCardForm" method="post" class="form-content">
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" name="id" id="cardId" />
+
+            <div class="form-group">
+                <label for="theCode">Mã thẻ</label>
+                <input id="theCode" type="text" readonly />
+            </div>
+
+            <div class="form-group">
+                <label for="userInfo">Người dùng</label>
+                <input id="userInfo" type="text" readonly />
+            </div>
+
+            <div class="form-group">
+                <label for="hanThe">Hạn thẻ hiện tại</label>
+                <input id="hanThe" type="text" readonly />
+            </div>
+
+            <div class="form-group">
+                <label for="actionSelect">Hành động</label>
+                <select id="actionSelect">
+                    <option value="extend">Gia hạn</option>
+                    <option value="block">Khóa</option>
+                    <option value="unlock">Mở khóa</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="monthsGroup">
+                <label for="months">Gia hạn thêm</label>
+                <select name="months" id="months">
+                    <option value="1">+1 tháng</option>
+                    <option value="3">+3 tháng</option>
+                    <option value="6">+6 tháng</option>
+                    <option value="12">+12 tháng</option>
+                </select>
+            </div>
+
+            <div class="form-actions" style="flex:1 1 100%;">
+                <button type="submit" class="btn-save" id="doActionBtn">✅ Thực hiện</button>
+                <button type="button" class="btn-cancel" id="cancelFormBtn">✖ Hủy</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Bảng danh sách thẻ -->
+    <div class="table">
+        <div style="text-align:right; margin-top:.75rem;">Tổng: <strong>@total</strong> thẻ thư viện</div>
+        <table id="cardTable" class="table-list">
+            <thead>
+                <tr>
+                    <th>Mã thẻ</th>
+                    <th>Người dùng</th>
+                    <th>Hạn thẻ</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var t in Model)
+                {
+                    var userText = (t.User is null) ? "(Không rõ)" : $"{t.User.Fullname} ({t.User.Email})";
+                    <tr data-id="@t.Id"
+                        data-code="@t.TheCode"
+                        data-user="@userText"
+                        data-exp="@t.HanThe.ToString("dd/MM/yyyy")"
+                        data-status="@t.TrangThai">
+                        <td>@t.TheCode</td>
+                        <td>@userText</td>
+                        <td>@t.HanThe.ToString("dd/MM/yyyy")</td>
+                        <td>@t.TrangThai</td>
+                        <td>
+                            <div style="display:flex; gap:.4rem; justify-content:center; flex-wrap:wrap;">
+                                <button type="button" class="btn-save" style="padding:.35rem .7rem;" data-action="extend">Gia hạn</button>
+
+                                @if ((t.TrangThai ?? "").Equals("blocked", StringComparison.OrdinalIgnoreCase))
+                                {
+                                    <button type="button" class="btn-save" style="padding:.35rem .7rem; background:linear-gradient(135deg,#27ae60,#1e8449)" data-action="unlock">Mở khóa</button>
+                                }
+                                else
+                                {
+                                    <button type="button" class="btn-cancel" style="padding:.35rem .7rem;" data-action="block">Khóa thẻ</button>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+
+    
+</main>
+
+@section Scripts {
+    <script>
+        // Endpoint cho từng hành động
+        const URLS = {
+            extend: '@extendUrl',
+            block:  '@blockUrl',
+            unlock: '@unlockUrl'
+        };
+
+        // Tìm kiếm nhanh
+        (function () {
+            const input = document.getElementById('cardSearch');
+            const table = document.getElementById('cardTable');
+            if (!input || !table) return;
+            input.addEventListener('input', function () {
+                const kw = this.value.toLowerCase().trim();
+                const rows = table.tBodies[0].rows;
+                for (let i = 0; i < rows.length; i++) {
+                    const txt = rows[i].innerText.toLowerCase();
+                    rows[i].style.display = txt.includes(kw) ? '' : 'none';
+                }
+            });
+        })();
+
+        // Quản lý form bên dưới
+        (function () {
+            const formWrap = document.getElementById('cardForm');
+            const manageForm = document.getElementById('manageCardForm');
+            const monthsGroup = document.getElementById('monthsGroup');
+            const actionSelect = document.getElementById('actionSelect');
+            const doActionBtn = document.getElementById('doActionBtn');
+
+            const $ = (id) => document.getElementById(id);
+
+            function setAction(action) {
+                actionSelect.value = action;
+                manageForm.action = URLS[action] || '#';
+                const isExtend = action === 'extend';
+                monthsGroup.style.display = isExtend ? '' : 'none';
+                $('months').disabled = !isExtend;
+                doActionBtn.textContent = action === 'extend' ? '✅ Gia hạn'
+                                     : action === 'block'  ? '⛔ Khóa thẻ'
+                                     : '🔓 Mở khóa';
+            }
+
+            function openFormFromRow(tr, presetAction) {
+                $('cardId').value = tr.dataset.id;
+                $('theCode').value = tr.dataset.code || '';
+                $('userInfo').value = tr.dataset.user || '';
+                $('hanThe').value = tr.dataset.exp  || '';
+                setAction(presetAction || 'extend');
+                formWrap.classList.remove('hidden');
+                formWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            // Nút "Gia hạn / Khóa / Mở khóa" ở bảng
+            document.querySelectorAll('#cardTable tbody tr').forEach(tr => {
+                tr.querySelectorAll('button[data-action]').forEach(btn => {
+                    btn.addEventListener('click', () => openFormFromRow(tr, btn.dataset.action));
+                });
+            });
+
+            // Đổi action trên select
+            actionSelect.addEventListener('change', function () {
+                setAction(this.value);
+            });
+
+            // Hủy form
+            document.getElementById('cancelFormBtn')?.addEventListener('click', () => {
+                formWrap.classList.add('hidden');
+                manageForm.reset();
+                $('months').disabled = false;
+                monthsGroup.style.display = '';
+                setAction('extend');
+            });
+
+            // Mặc định
+            setAction('extend');
+        })();
+    </script>
+}

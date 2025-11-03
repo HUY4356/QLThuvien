@@ -1,0 +1,168 @@
+﻿@model QLThuvien.ViewModels.AccountPageVm
+@{
+    ViewData["Title"] = "Tài khoản";
+}
+
+<link rel="stylesheet" href="~/css/account.css" asp-append-version="true" />
+
+<main class="premium_card basic account_container">
+    <h1 class="account_title">Thông Tin Tài Khoản</h1>
+
+    <div class="account_content">
+
+        <!-- Thẻ hội viên -->
+        <div class="account_card_wrapper">
+            <h2 class="section_title">Thẻ Hội Viên</h2>
+            <div class="library_card">
+                <div class="card_header">
+                    <div class="user_avatar">
+                        <img src="~/img/user.jpg" alt="Ảnh đại diện người dùng" />
+                    </div>
+                    <h3 class="user_name">@Model.Fullname</h3>
+                    <div class="member_id">
+                        <p class="">ID: @(!string.IsNullOrWhiteSpace(Model.TheCode) ? Model.TheCode : "—")</p>
+                        <p class="">Email: @(!string.IsNullOrWhiteSpace(Model.Email) ? Model.Email : "—")</p>
+                    </div>
+                    
+                </div>
+                <div class="card_details">
+                    <p>
+                        <strong>Ngày hết hạn thẻ:</strong>
+                        @(Model.ExpireAt?.ToString("dd/MM/yyyy") ?? "—")
+                    </p>
+                    @* <p><strong>Gia hạn:</strong> <span class="card_level_text">@Model.CapDo</span></p> *@
+                    @* NÚT ĐĂNG XUẤT *@
+                    @if (User?.Identity?.IsAuthenticated ?? false)
+                    {
+                        <form method="post"
+                              asp-area="Identity"
+                              asp-page="/Account/Logout"
+                              asp-route-returnUrl="@Url.Action("Index","Home", new { area = "" })">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-outline-danger account-logout-btn">
+                                Đăng xuất
+                            </button>
+                        </form>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Dữ liệu mượn / đặt -->
+        <div class="account_data_wrapper">
+
+            <!-- Sách đang mượn -->
+            <div class="borrowed_books">
+                <h2 class="section_title">
+                    Sách Đang Mượn (@Model.BorrowedCount/@Model.BorrowLimit)
+                </h2>
+
+                @if (!Model.HasCard)
+                {
+                    <div class="data_list">
+                        <div class="data_item">
+                            <span class="item_title">Bạn chưa có thẻ thư viện.</span>
+                        </div>
+                    </div>
+                }
+                else if (Model.Loans == null || !Model.Loans.Any())
+                {
+                    <div class="data_list">
+                        <div class="data_item">
+                            <span class="item_title">Bạn chưa mượn cuốn nào.</span>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <ul class="data_list scrollable_list">
+                        @foreach (var b in Model.Loans)
+                        {
+                            <li class="data_item book_item">
+                                <span class="item_title">@b.TenSach</span>
+                                <span class="item_status">
+                                    Mã vạch: @b.MaVach • Hạn trả: @b.DueDate
+                                </span>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+            <!-- Sách đã đặt trước -->
+            <div class="reserved_books">
+                <h2 class="section_title">Đã đặt trước </h2>
+
+                @if (Model.Reservations == null || !Model.Reservations.Any())
+                {
+                    <div class="data_list">
+                        <div class="data_item"><span class="item_title">Bạn chưa đặt trước sách.</span></div>
+                    </div>
+                }
+                else
+                {
+                    <ul class="data_list scrollable_list">
+                        @foreach (var r in Model.Reservations)
+                        {
+                            <li class="data_item book_item">
+                                <span class="item_title">@r.TenSach</span>
+                                <span class="item_status">Ngày đặt: @r.NgayDat.ToString("dd/MM/yyyy HH:mm:ss") • @r.TrangThai</span>
+
+                                @if (r.TrangThai == "đặt trước" || r.TrangThai == "có sách")
+                                {
+                                    <form asp-controller="Dattruoc" asp-action="Cancel" method="post" style="margin-left:auto">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@r.DatTruocSachId" />
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary">Hủy</button>
+                                    </form>
+                                }
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+
+            <!-- Phòng đang đặt (nếu bạn đã có) — có thể giữ nguyên hoặc xoá -->
+            <div class="reserved_rooms">
+                <h2 class="section_title">
+                    Phòng đang đặt (@(Model.RoomReservations?.Count ?? 0))
+                </h2>
+
+                @if (Model.RoomReservations == null || !Model.RoomReservations.Any())
+                {
+                    <div class="data_list">
+                        <div class="data_item">
+                            <span class="item_title">Bạn chưa có đặt phòng nào.</span>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <ul class="data_list">
+                        @foreach (var r in Model.RoomReservations)
+                        {
+                            <li class="data_item room_item">
+                                <div class="room_info">
+                                    <span class="item_title">@r.TenPhong</span>
+                                    <span class="item_status status_normal">
+                                        <text>Giờ đặt: @r.GioBatDau.ToString("HH:mm") • </text>
+                                        Ngày: @r.NgayDat.ToString("dd/MM/yyyy")
+                                        • Trạng thái: @r.TrangThai
+                                    </span>
+                                </div>
+
+                                @* Nếu có chức năng hủy đặt, mở comment form dưới *@
+                                <form asp-controller="DatPhong" asp-action="Cancel" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@r.DatPhongId" />
+                        @* <button class="cancel_btn" type="submit">Hủy</button> *@
+                       </form>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+
+
+        </div>
+    </div>
+</main>

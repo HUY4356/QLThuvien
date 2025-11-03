@@ -1,0 +1,79 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+@* <link rel="stylesheet" href="~/css/payment.css" asp-append-version="true" /> *@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gói Hội Viên - Tàng Kinh Các</title>
+    <link rel="stylesheet" href="../css/premium.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Epunda+Slab:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="premium_container">
+        <div class="blur_box">
+            <h1 class="premium_title">Gói Hội Viên Lạc Hồng Thư</h1>
+            <p class="premium_intro">
+                Lựa chọn gói phù hợp để tận hưởng trọn vẹn không gian tri thức – dịch vụ thư viện cao cấp, hiện đại và tinh tế.
+            </p>
+
+            <div class="premium_cards">
+                <!-- Gói cơ bản -->
+                <div class="premium_card basic">
+                    <div class="card_content">
+                        <p class="card_price">39.000vnđ</p>
+                        <h2 class="card_title">Gói Cơ Bản</h2>
+                        <ul class="card_benefits">
+                            <li>Mượn tối đa <strong>3 cuốn/tháng</strong>.</li>
+                            <li>Đặt phòng đọc <strong>2 giờ/tuần miễn phí</strong>.</li>
+                            <li>Giảm <strong>5%</strong> phí thuê thêm sách/phòng.</li>
+                        </ul>
+                        <li><a asp-area="" asp-controller="Home" asp-action="payment" asp-route-tab="payment" class="card_btn" title="payment">Đăng ký</a></li>
+                    </div>
+                </div>
+
+                <!-- Gói nâng cao -->
+                <div class="premium_card advanced">
+                    <div class="card_content">
+                        <p class="card_price">79.000vnđ</p>
+                        <h2 class="card_title">Gói Nâng Cao</h2>
+                        <ul class="card_benefits">
+                            <li>Mượn tối đa <strong>8 cuốn/tháng</strong>.</li>
+                            <li>Đặt phòng đọc <strong>6 giờ/tuần miễn phí</strong> (có thể đặt phòng nhóm).</li>
+                            <li>Giảm <strong>10%</strong> phí thuê thêm.</li>
+                            <li>Ưu tiên đặt trước <strong>sách hot / phòng giờ cao điểm</strong>.</li>
+                        </ul>
+                        @* <a href="index.html?payment" class="card_btn">Đăng ký</a> *@
+                        <a asp-area="" asp-controller="Home" asp-action="payment" asp-route-tab="payment" class="card_btn" title="payment">Đăng ký</a>
+
+                    </div>
+                </div>
+
+                <!-- Gói cao cấp -->
+                <div class="premium_card premium">
+                    <div class="card_content">
+                        <p class="card_price">129.000vnđ</p>
+                        <h2 class="card_title">Gói Cao Cấp</h2>
+                        <ul class="card_benefits">
+                            <li>Mượn tối đa <strong>20 cuốn/tháng</strong>.</li>
+                            <li>Đặt phòng đọc <strong>không giới hạn</strong> (theo lịch trống).</li>
+                            <li>Giảm <strong>20%</strong> phí thuê thêm.</li>
+                            <li>Miễn phí <strong>giao sách tận nhà</strong>.</li>
+                            <li>Mời tham gia <strong>sự kiện độc quyền</strong> (giao lưu, workshop).</li>
+                        </ul>
+                        @* <a href="index.html?payment" class="card_btn">Đăng ký</a> *@
+                        <li><a asp-area="" asp-controller="Home" asp-action="payment" asp-route-tab="payment" class="card_btn" title="payment">Đăng ký</a></li>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+    <script type="module" src="../js/premium.js"></script>
+</body>
+</html>

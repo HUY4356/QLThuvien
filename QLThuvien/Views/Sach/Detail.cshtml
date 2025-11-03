@@ -1,0 +1,124 @@
+﻿@model QLThuvien.ViewModels.SachDetailVm
+@using QLThuvien.Models
+@{
+    ViewData["Title"] = Model.TenSach;
+    var related = ViewBag.Related as IEnumerable<DanhMucSach>;
+    var availableCopyId = ViewBag.AvailableCopyId is int v ? v : 0; // 0 = hết bản thể
+}
+
+@section Styles {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+}
+
+<main class="main_box" style="padding:1.25rem 0 2rem;">
+    <section class="product_container">
+
+        <!-- Thông báo -->
+        @if (TempData["Ok"] != null)
+        {
+            <div class="alert alert-success">@TempData["Ok"]</div>
+        }
+        @if (TempData["Err"] != null)
+        {
+            <div class="alert alert-danger">@TempData["Err"]</div>
+        }
+
+        <div class="main_content_layout">
+            <!-- Cột trái -->
+            <div class="main_product_column">
+                <div class="product_detail_box">
+                    <div class="product_media">
+                        <div class="book_image_slider">
+                            <div class="slider_track" id="slider_track">
+                                <div class="slide">
+                                    <img src="@(string.IsNullOrWhiteSpace(Model.AnhBiaUrl) ? Url.Content("~/img/placeholder-3x4.png") : Model.AnhBiaUrl)"
+                                         alt="@Model.TenSach" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product_info">
+                        <h1 class="book_title">@Model.TenSach</h1>
+                        <h2 class="book_author">Tác giả: @Model.TacGia</h2>
+                        <span class="book_category">Thể loại: @(Model.Nhom ?? "—")</span>
+
+                        <div class="book_summary" style="margin-top:.75rem;">
+                            <h3 style="margin:.25rem 0;">Tóm tắt</h3>
+                            <p>@(string.IsNullOrWhiteSpace(Model.Mota) ? "Chưa có mô tả cho đầu sách này." : Model.Mota)</p>
+                        </div>
+
+                        <div class="book_actions">
+                            @if (User.Identity?.IsAuthenticated == true)
+                            {
+                                if (availableCopyId > 0)
+                                {
+                                    <form asp-controller="Dattruoc" asp-action="Reserve" method="post" style="display:inline">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="danhMucSachId" value="@Model.Id" />
+                                        <button class="action_btn primary_btn" type="submit">
+                                            <i class="fas fa-clock"></i> Đặt trước Sách
+                                        </button>
+                                    </form>
+                                    @* <small class="text-muted" style="margin-left:.5rem;">Còn @availableCopyId bản</small> *@
+                                }
+                                else
+                                {
+                                    <span class="action_btn" style="margin-left:.5rem;">Hết sách</span>
+                                    @* không hiển thị nút Đặt trước *@
+                                }
+                            }
+                            else
+                            {
+                                <a class="action_btn secondary_btn"
+                                   asp-area="Identity" asp-page="/Account/Login"
+                                   asp-route-returnUrl="@Url.Action("Detail", "Sach", new { id = Model.Id })">
+                                    Đăng nhập
+                                </a>
+                            }
+
+                            <button class="action_btn secondary_btn" type="button">
+                                <i class="fas fa-heart"></i> Thêm vào Danh sách
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cột phải: Sách liên quan -->
+            <div class="related_products_column">
+                <div class="related_products">
+                    <h2>Sách liên quan</h2>
+                    <div class="related_list_scroll">
+                        @if (related != null && related.Any())
+                        {
+                            foreach (var b in related)
+                            {
+                                <a class="related_card"
+                                   asp-controller="Sach" asp-action="Detail" asp-route-id="@b.Id">
+                                    <div class="card_image">
+                                        <img src="@(string.IsNullOrWhiteSpace(b.AnhBiaUrl) ? Url.Content("~/img/placeholder-3x4.png") : b.AnhBiaUrl)"
+                                             alt="@b.TenSach" />
+                                    </div>
+                                    <h4 class="card_title">@b.TenSach</h4>
+                                </a>
+                            }
+                        }
+                        else
+                        {
+                            for (int i = 0; i < 7; i++)
+                            {
+                                <a class="related_card" href="#">
+                                    <div class="card_image">
+                                        <img src="~/img/placeholder-3x4.png" alt="Đang cập nhật" />
+                                    </div>
+                                    <h4 class="card_title">Đang cập nhật</h4>
+                                </a>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>

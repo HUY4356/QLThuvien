@@ -1,0 +1,103 @@
+﻿@model IEnumerable<QLThuvien.Models.DanhMucSach>
+@{
+    ViewData["Title"] = "Danh mục sách";
+    var total = Model?.Count() ?? 0;
+}
+
+<div class="container p-3">
+    <!-- Tiêu đề -->
+    <div class="page-header">
+        <h2>@ViewData["Title"]</h2>
+    </div>
+
+    <div class="card">
+        <!-- Thanh công cụ -->
+        <div class="card-toolbar" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+            <div class="section-title" style="display:flex; align-items:center; gap:.5rem;">
+                <span class="icon">📚</span>
+                <span>Danh sách đầu sách</span>
+            </div>
+
+            <div class="actions">
+                <input id="q" type="text" placeholder="Tìm theo mã, tên, tác giả..." oninput="filterRows()" />
+                <a asp-area="Admin" asp-controller="DanhMucSaches" asp-action="Create"
+                   class="btn btn-add no-underline">+ Thêm sách</a>
+            </div>
+        </div>
+
+        <!-- Thống kê nhỏ -->
+        <div class="card-footer" style="padding: .5rem 1rem;">
+            <span>Tổng: <strong>@total</strong> đầu sách</span>
+        </div>
+
+        <!-- Bảng dữ liệu -->
+        <div class="p-3">
+            @if (Model == null || !Model.Any())
+            {
+                <div class="alert alert-warn">Chưa có dữ liệu sách.</div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table-list table">
+                        <thead>
+                            <tr>
+                                <th>Mã nhóm</th>
+                                <th>Mã sách</th>
+                                <th>Tên sách</th>
+                                <th>Tác giả</th>
+                                <th>Số lượng tồn</th>
+                                <th>Vị trí kệ</th>
+                                <th>Mô tả</th>
+                                <th class="ta-center">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="book-rows">
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td data-k="@item.NhomSachId">@item.NhomSachId</td>
+                                    <td data-k="@item.MaSach">@item.MaSach</td>
+                                    <td data-k="@item.TenSach">@item.TenSach</td>
+                                    <td data-k="@item.TacGia">@item.TacGia</td>
+                                    @* <td>@item.DonGia.ToString("0.##")</td> *@
+                                    <td data-k="@item.Slton">@item.Slton</td>
+                                    <td data-k="@item.ViTriKe">@item.ViTriKe</td>
+                                    <td data-k="@item.Mota">@item.Mota</td>
+
+                                    <td class="ta-center" style="white-space:nowrap;">
+                                        @* <a asp-area="Admin" asp-controller="DanhMucSaches" asp-action="Details" asp-route-id="@item.Id"
+                                           class="btn btn-sm btn-light border no-underline">Chi tiết</a> *@
+                                        <a asp-area="Admin" asp-controller="DanhMucSaches" asp-action="Edit" asp-route-id="@item.Id"
+                                           class="btn-save no-underline">Sửa</a>
+                                        <form asp-area="Admin" asp-controller="DanhMucSaches" asp-action="Delete" asp-route-id="@item.Id"
+                                              method="post" class="inline" style="display:inline"
+                                              onsubmit="return confirm('Xóa sách @item.TenSach?');">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn-cancel btn-danger">Xóa</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function filterRows() {
+            const q = (document.getElementById('q').value || '').toLowerCase().trim();
+            const rows = document.querySelectorAll('#book-rows tr');
+            rows.forEach(tr => {
+                const t = Array.from(tr.querySelectorAll('[data-k]'))
+                               .map(td => td.getAttribute('data-k')?.toLowerCase() || '')
+                               .join(' ');
+                tr.style.display = t.includes(q) ? '' : 'none';
+            });
+        }
+    </script>
+}

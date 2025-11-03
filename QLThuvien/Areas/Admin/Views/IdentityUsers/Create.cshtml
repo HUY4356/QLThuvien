@@ -1,0 +1,77 @@
+﻿@model QLThuvien.Areas.Admin.Controllers.IdentityUsersController.CreateUserVM
+@{
+    ViewData["Title"] = "Tạo tài khoản";
+}
+
+<main class="app-content">
+    <div class="container">
+        <h2>Quản Lí Người Dùng</h2>
+
+        <!-- FORM TẠO TÀI KHOẢN (ẩn/hiện) -->
+        <div id="userForm" class="form hidden card card--flat" style="padding:1.25rem;">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <form asp-area="Admin" asp-controller="IdentityUsers" asp-action="Create" method="post" id="createUserForm">
+                @Html.AntiForgeryToken()
+
+                <div class="form-group">
+                    <label asp-for="Name">Họ tên</label>
+                    <input asp-for="Name" class="form-control" placeholder="Ví dụ: Nguyễn Văn A" />
+                    <span asp-validation-for="Name" class="text-danger small"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Email">Email</label>
+                    <input asp-for="Email" class="form-control" placeholder="email@domain.com" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="PhoneNumber">Số điện thoại</label>
+                    <input asp-for="PhoneNumber" class="form-control" placeholder="0123456789" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Password">Mật khẩu</label>
+                    <input asp-for="Password" type="password" class="form-control" placeholder="Tối thiểu 6 ký tự" />
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="ConfirmPassword">Xác nhận mật khẩu</label>
+                    <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="Nhập lại mật khẩu" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="SelectedRole">Vai trò</label>
+                    <select asp-for="SelectedRole" class="form-select" aria-label="Chọn vai trò">
+                        @foreach (var r in Model.Roles)
+                        {
+                            <option value="@r.Name" selected="@(Model.SelectedRole == r.Name)">@r.Name</option>
+                        }
+                    </select>
+                    <span asp-validation-for="SelectedRole" class="text-danger small"></span>
+                </div>
+
+                <div class="form-actions" style="display:flex; gap:.5rem; margin-top:1rem;">
+                    <button class="btn-save" type="submit">💾 Lưu</button>
+                    <a asp-area="Admin" asp-controller="IdentityUsers" asp-action="Index"
+                       class="btn-cancel no-underline">✖ Hủy</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Ẩn/hiện form khi bấm "+ Thêm tài khoản"
+        document.getElementById('addUserBtn')?.addEventListener('click', () => {
+            document.getElementById('userForm')?.classList.toggle('hidden');
+        });
+    </script>
+}

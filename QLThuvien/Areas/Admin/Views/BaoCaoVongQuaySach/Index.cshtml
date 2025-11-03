@@ -1,0 +1,74 @@
+﻿@model IEnumerable<QLThuvien.Models.BaoCaoVongQuaySach>
+
+@{
+    // Sử dụng layout của trang Admin
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Báo cáo vòng quay sách";
+}
+
+<div class="container-fluid page-container">
+    <div class="page-header d-flex justify-content-between align-items-center">
+        <h1 class="page-title">@ViewData["Title"]</h1>
+        <div class="page-actions">
+            @* Có thể thêm nút Xuất Excel hoặc các hành động khác ở đây *@
+            @* <a href="#" class="btn btn-success"> <i class="fas fa-file-excel"></i> Xuất báo cáo</a> *@
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover table-striped">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>
+                                    @* Thay vì hiển thị ID, ta hiển thị Tên Danh Mục cho dễ hiểu *@
+                                    Tên danh mục
+                                </th>
+                                <th class="text-center">
+                                    @Html.DisplayNameFor(model => model.First().ThongKeLuotMuon)
+                                </th>
+                                <th class="text-center">
+                                    @Html.DisplayNameFor(model => model.First().ThoiGianBaoCao)
+                                </th>
+                                <th style="width: 120px;">Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        @* Hiển thị Tên danh mục thay vì ID. Ký tự '?' để tránh lỗi nếu DanhMucSach là null *@
+                                        @* @item.DanhMucSach?.TenDanhMuc *@
+                                    </td>
+                                    <td class="text-center">
+                                        @Html.DisplayFor(modelItem => item.ThongKeLuotMuon)
+                                    </td>
+                                    <td class="text-center">
+                                        @* Định dạng lại ngày tháng cho dễ đọc *@
+                                        @item.ThoiGianBaoCao.ToString("dd/MM/yyyy")
+                                    </td>
+                                    <td class="text-center">
+                                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info" title="Xem chi tiết">
+                                            Chi tiết
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info mt-3" role="alert">
+                    <h4 class="alert-heading">Không có dữ liệu!</h4>
+                    <p>Hiện tại chưa có dữ liệu báo cáo nào trong hệ thống.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>

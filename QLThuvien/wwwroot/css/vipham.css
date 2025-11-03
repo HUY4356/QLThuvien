@@ -1,0 +1,48 @@
+﻿/* CSS để Select2 hiển thị đẹp trong Modal của Bootstrap 5 (Theme tối) */
+
+/* Đảm bảo Select2 nằm trên modal */
+.select2-container--open {
+    z-index: 1056 !important; /* Cao hơn z-index của modal (1055) */
+}
+
+/* Style cho dropdown của Select2 để hợp với theme tối (bg-secondary) */
+.select2-dropdown {
+    background-color: #343a40; /* Màu nền tối */
+    border: 1px solid #6c757d;
+    color: #f8f9fa;
+}
+
+/* Style cho các kết quả tìm kiếm */
+.select2-results__option {
+    color: #f8f9fa;
+}
+
+/* Style khi hover/focus vào kết quả */
+.select2-results__option--highlighted {
+    background-color: #0d6efd; /* Màu primary của Bootstrap */
+    color: white;
+}
+
+/* Style cho ô tìm kiếm bên trong dropdown */
+.select2-search__field {
+    background-color: #495057;
+    border: 1px solid #6c757d;
+    color: white;
+}
+
+/* Style cho ô Select2 đã chọn */
+.select2-container--default .select2-selection--single {
+    background-color: #212529;
+    border: 1px solid #6c757d;
+    height: 38px; /* Chiều cao giống form-control */
+    padding: 6px 12px;
+}
+
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+        color: #f8f9fa;
+        line-height: 24px;
+    }
+
+    .select2-container--default .select2-selection--single .select2-selection__arrow b {
+        border-color: #f8f9fa transparent transparent transparent;
+    }

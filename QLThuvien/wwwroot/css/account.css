@@ -1,0 +1,206 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500;700&display=swap');
+
+/* ===== FONT & RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* ===== BIẾN MÀU CHỦ ĐẠO ===== */
+:root {
+    --text-main: #ffffff;
+    --text-sub: rgba(255, 255, 255, 0.85);
+    --card-bg: rgba(255, 255, 255, 0.12);
+    --border-light: rgba(255, 255, 255, 0.3);
+    --highlight: #EAD8C0;
+}
+
+/* ===== BODY ===== */
+body {
+    background: url('../img/account.jpg') no-repeat center center/cover;
+    color: var(--text-main);
+    min-height: 100vh;
+}
+
+/* ===== CONTAINER CHÍNH ===== */
+.account_container {
+    max-width: 1200px;
+    margin: 2rem auto 8rem auto;
+    padding: 2rem;
+    border-radius: 16px;
+    background: rgba(29, 29, 29, 0.4);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid var(--border-light);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 2px 6px rgba(255, 255, 255, 0.25);
+}
+
+/* ===== TIÊU ĐỀ ===== */
+.account_title {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2.5rem;
+    color: var(--text-main);
+}
+
+.section_title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--text-main);
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--highlight);
+    padding-bottom: 5px;
+}
+
+/* ===== GRID ===== */
+.account_content {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+/* ===== PREMIUM CARD ===== */
+.premium_card {
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    min-height: 350px;
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+    color: #fff;
+}
+
+/* ===== AVATAR ===== */
+.user_avatar {
+    width: 180px;
+    height: 180px;
+    background-color: #EAD8C0;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .user_avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+
+.user_name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+    color: #ffffff;
+}
+
+.member_id {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 20px;
+}
+
+/* ===== DANH SÁCH ===== */
+.account_data_wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.data_list {
+    list-style: none;
+    padding: 0;
+}
+
+.data_item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 10px;
+    background-color: rgba(230, 230, 230, 0.1);
+    color: var(--text-main);
+    border-left: 5px solid var(--highlight);
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+}
+
+/* ===== THANH CUỘN ===== */
+.borrowed_books {
+    max-height: 250px;
+    overflow: hidden;
+}
+
+.scrollable_list {
+    max-height: 180px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 10px;
+    scrollbar-gutter: stable;
+}
+
+    .scrollable_list::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .scrollable_list::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 4px;
+    }
+
+    .scrollable_list::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, #aaa, #555);
+        border-radius: 4px;
+    }
+
+        .scrollable_list::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #fff, #777);
+        }
+
+/* ===== NÚT HỦY ===== */
+.cancel_btn {
+    flex-shrink: 0;
+    display: inline-block;
+    padding: 6px 15px;
+    background: #D32F2F;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 0.85rem;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    border: none;
+    cursor: pointer;
+    margin-left: 15px;
+}
+
+    .cancel_btn:hover {
+        background: #b71c1c;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+    }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+    .account_content {
+        grid-template-columns: 1fr;
+    }
+
+    .account_card_wrapper {
+        order: -1;
+        max-width: 350px;
+        margin: 0 auto;
+    }
+}

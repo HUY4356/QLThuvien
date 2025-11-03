@@ -1,0 +1,83 @@
+﻿@model IEnumerable<QLThuvien.Models.HanMuc>
+@using System.Linq
+@{
+    ViewData["Title"] = "Hạn mức mượn";
+    var total = Model?.Count() ?? 0;
+}
+
+@* Nếu main.css chưa được add qua _Layout, có thể bật dòng sau:
+<link rel="stylesheet" href="~/admincss/main.css" asp-append-version="true" />
+*@
+
+<main class="container">
+    <h2>@ViewData["Title"]</h2>
+
+    <!-- Thanh tìm kiếm + nút thêm -->
+    
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:.8rem;">
+        <div class="text-muted small">Tổng: <strong>@total</strong> hạn mức</div>
+        <a asp-area="Admin" asp-controller="HanMucs" asp-action="Create"
+           class="btn-add no-underline">+ Thêm hạn mức</a>
+    </div>
+    <div class="table">
+        <table id="limitTable" class="table-list">
+            <thead>
+                <tr>
+                    <th>Vai trò</th>
+                    <th>Số sách</th>
+                    <th>Số ngày</th>
+                    <th>Gia hạn</th>
+                    <th>Phạt tối đa</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model == null || !Model.Any())
+                {
+                    <tr>
+                        <td colspan="6">Chưa có hạn mức nào.</td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var x in Model)
+                    {
+                        <tr data-role="@x.Role?.Name">
+                            <td>@(x.Role?.Name ?? "(Không rõ)")</td>
+                            <td>@x.MaxBooks</td>
+                            <td>@x.MaxDays</td>
+                            <td>@x.MaxRenewals</td>
+                            <td>@string.Format("{0:0.##}", x.MaxFines)</td>
+                            <td>
+                                <div style="display:flex; gap:.4rem; justify-content:center; flex-wrap:wrap;">
+                                    <a asp-area="Admin" asp-controller="HanMucs" asp-action="Edit" asp-route-id="@x.Id"
+                                       class="btn-save no-underline" style="padding:.35rem .7rem;">Sửa</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</main>
+
+@section Scripts {
+    <script>
+        // Tìm kiếm nhanh theo vai trò
+        (function () {
+            const input = document.getElementById('limitSearch');
+            const table = document.getElementById('limitTable');
+            if (!input || !table) return;
+
+            input.addEventListener('input', function () {
+                const kw = this.value.toLowerCase().trim();
+                const rows = table.tBodies[0]?.rows || [];
+                for (let i = 0; i < rows.length; i++) {
+                    const roleCell = rows[i].dataset.role?.toLowerCase() || rows[i].innerText.toLowerCase();
+                    rows[i].style.display = roleCell.includes(kw) ? '' : 'none';
+                }
+            });
+        })();
+    </script>
+}

@@ -1,0 +1,994 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display&family=Roboto&display=swap');
+/* ===== font-family: 'Roboto', sans-serif;
+         font-family: 'Playfair Display', serif;
+===== */
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+/*    margin-top: 80px; */
+    font-family: "Epunda Slab", serif;
+    background: #EAD8C0;
+}
+
+/* ===== MAIN BOX ===== */
+.main_box {
+    width: 100%;
+    margin: auto;
+    overflow: hidden;
+    background: #F9F3EF;
+}
+
+/* ===============================
+   🏛 HOME (SLOGAN) SECTION
+   =============================== */
+.home_wrapper {
+    width: 100%;
+    margin: 0 auto;
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url("../img/Tàng thư các.jpg") center/cover no-repeat;
+    overflow: hidden;
+    padding: 1rem 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.home_container {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 3rem;
+    width: 60%;
+    padding: 2rem 3rem;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 2px 6px rgba(255, 255, 255, 0.25);
+    animation: fadeUp 1s ease;
+}
+
+.home_data {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    color: #EAD8C0;
+}
+
+.home_title {
+    font-size: 3.2rem;
+    font-weight: 800;
+    font-family: 'Playfair Display', serif;
+    color: #EAD8C0;
+    text-shadow: 2px 3px 8px rgba(0,0,0,0.6);
+    letter-spacing: 1px;
+}
+
+.home_description {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    font-family: 'Roboto', sans-serif;
+    color: #F8E9D0;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    max-width: 90%;
+}
+
+.button {
+    display: inline-block;
+    width: fit-content;
+    padding: 0.9rem 2rem;
+    background: linear-gradient(135deg, #A79277, #7e6e59);
+    font-family: 'Roboto', sans-serif;
+    color: #fff;
+    border-radius: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+    .button:hover {
+        background: linear-gradient(135deg, #7e6e59, #5f5140);
+        color: #EAD8C0;
+        transform: translateY(-3px);
+    }
+
+/* ========== OPTION B: mỗi slide = 25% track (hiện nhiều phần cùng lúc) ========= */
+.home_img {
+    width: 100%;
+    max-width: 320px; /* kích thước khung lớn hơn nếu muốn nhiều ảnh cùng thấy */
+    aspect-ratio: 3/4;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 5px;
+    border: 2px solid rgba(26, 26, 26, 0.7);
+    box-shadow: -15px 2px 17px rgba(0, 0, 0, 0.7);
+}
+
+.home_swiper {
+    display: flex;
+    width: calc(4 * 25%); /* 4 * 25% = 100% của tổng track; giữ tương tự phần Room */
+    /* nhưng để track trượt cần tính toán tương ứng; dễ nhất là dùng width:400% như trên */
+    width: 400%;
+    height: 100%;
+    animation: slideHomeB 18s infinite linear;
+}
+
+.home_article {
+    flex: 0 0 25%;
+    max-width: 25%;
+    height: 100%;
+}
+
+    .home_article img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+@keyframes slideHomeB {
+    0% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(0);
+    }
+
+    31.25% {
+        transform: translateX(-25%);
+    }
+
+    56.25% {
+        transform: translateX(-25%);
+    }
+
+    62.5% {
+        transform: translateX(-50%);
+    }
+
+    87.5% {
+        transform: translateX(-50%);
+    }
+
+    93.75% {
+        transform: translateX(-75%);
+    }
+
+    100% {
+        transform: translateX(-75%);
+    }
+}
+
+/* Hover để tạm dừng */
+.home_swiper:hover {
+    animation-play-state: paused;
+}
+
+/* Hiệu ứng fade */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-10px);
+    }
+}
+
+/* ===============================
+   ✨ FEATURED SECTION
+   =============================== */
+.featured_section {
+    position: relative;
+    width: 80%;
+    margin: 4rem auto;
+    background-color: #F9F3EF;
+    border-radius: 5px;
+    padding: 0.5rem;
+}
+
+.featured_title {
+    position: absolute;
+    min-width: 180px;
+    top: -2rem;
+    left: -3rem;
+    padding: 5px 25px;
+    font-size: 2rem;
+    font-weight: 700;
+    background: #A79277;
+    font-family: 'Playfair Display', serif;
+    color: #EAD8C0;
+    border-radius: 25px 0px 25px 0px;
+    box-shadow: 5px 5px 5px rgba(0,0,0,0.3);
+}
+
+.featured_grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1rem;
+}
+
+.featured_card {
+    background: #F9F3EF;
+    overflow: hidden;
+    text-align: center;
+    cursor: pointer;
+    border: 2px solid rgba(26, 26, 26, 0.7);
+    border-radius: 3px;
+    box-shadow: -15px 2px 17px rgba(0, 0, 0, 0.7);
+    margin: 5px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .featured_card img {
+        width: 100%;
+        aspect-ratio: 3/4;
+        object-fit: cover;
+        display: block;
+        border-radius: 2px;
+        background: #fff;
+    }
+
+.featured_name {
+    margin-top: 0.5rem;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1B3C53;
+}
+
+.featured_card:hover {
+    transform: scale(1.05);
+    box-shadow: 10px 15px 25px rgba(0,0,0,0.3);
+    z-index: 5;
+}
+
+.add_book_btn_section {
+    position: absolute;
+    right: -2rem;
+    bottom: -1rem;
+    background: #A79277;
+    font-family: 'Roboto', sans-serif;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.8rem 1.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: "Epunda Slab", serif;
+    transition: background 0.3s ease, transform 0.2s ease;
+    box-shadow: 5px 5px 5px rgba(0,0,0,0.3);
+}
+
+    .add_book_btn_section:hover {
+        background: #7e6e59;
+        color: #EAD8C0;
+        transform: translateY(-3px);
+    }
+
+/* ===============================
+   ✍️ AUTHOR SECTION (Responsive)
+   =============================== */
+.author_section {
+    position: relative;
+    width: 100%;
+    background: #7e6e59;
+    padding: 0.5rem auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.author_title {
+    position: relative;
+    background: #A79277;
+    font-family: 'Playfair Display', serif;
+    color: #EAD8C0;
+    font-size: 2.5rem;
+    font-weight: 700;
+    top: -2rem;
+    padding: 0.6rem 2rem;
+    border-radius: 12px;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    z-index: 15;
+    border: solid 3px rgba(0,0,0,0.2);
+}
+
+.author_box {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    align-items: center;
+    gap: 2rem;
+    width: min(90%, 1100px);
+    background: rgba(255, 254, 254, 0.35);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), 0 -4px 10px rgba(255, 255, 255, 0.2), inset 0 1px 3px rgba(255, 255, 255, 0.3);
+    transition: all 0.4s ease;
+    border: solid 3px rgba(0,0,0,0.2);
+    margin-bottom: 2rem;
+}
+
+.author_left {
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    width: 100%;
+}
+
+    .author_left img {
+        width: 100%;
+        max-height: 480px;
+        border-radius: 12px;
+        object-fit: cover;
+        transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+.author_right {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.author_name {
+    padding: 1rem 1.5rem;
+    font-size: clamp(1.8rem, 2.5vw, 2.5rem);
+    font-weight: 800;
+    font-family: 'Playfair Display', serif;
+    color: #EAD8C0;
+    background: linear-gradient(135deg, #7e6e59, #A79277);
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+    border-radius: 12px;
+    box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.4), inset -3px -3px 8px rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.author_description {
+    padding: 1rem;
+    font-size: clamp(1rem, 1.2vw, 1.2rem);
+    font-family: 'Roboto', sans-serif;
+    color: #2c251c;
+    line-height: 1.6;
+}
+
+.author_books {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    background: #7e6e59;
+    padding: 1rem;
+    border-radius: 12px;
+    box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.4), inset -3px -3px 8px rgba(255, 255, 255, 0.15);
+}
+
+.book_item {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    overflow: hidden;
+    width: clamp(90px, 18%, 150px);
+    aspect-ratio: 3/4;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .book_item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .book_item:hover {
+        transform: scale(1.15);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        z-index: 5;
+    }
+
+.add_book_btn {
+    align-self: flex-end;
+    background: none;
+    font-family: 'Roboto', sans-serif;
+    color: #ffffffad;
+    border: none;
+    border-radius: 12px;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+}
+
+    .add_book_btn:hover {
+        color: #ffffff;
+        transform: translateY(-5px);
+    }
+
+
+
+/* ===============================
+   🏠 ROOM SECTION
+   =============================== */
+.room_section {
+    position: relative;
+    width: 100%;
+    background: #7e6e59;
+    padding: 2rem;
+}
+
+.room_title {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #A79277;
+    font-family: 'Playfair Display', serif;
+    color: #EAD8C0;
+    font-size: 2.5rem;
+    font-weight: 700;
+    padding: 0.6rem 2rem;
+    border-radius: 12px;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    z-index: 15;
+}
+
+.room_slider {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+    position: relative;
+}
+
+.room_track {
+    display: flex;
+    width: calc(6 * 25%);
+    animation: slideRooms 18s infinite linear;
+}
+
+.room_card {
+    flex: 0 0 25%;
+    text-align: center;
+    padding: 1rem;
+    transition: transform 0.3s ease;
+}
+
+    .room_card img {
+        width: 100%;
+        aspect-ratio: 4/3;
+        object-fit: cover;
+        border-radius: 10px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    }
+
+@keyframes slideRooms {
+    0% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-25%);
+    }
+
+    45% {
+        transform: translateX(-25%);
+    }
+
+    50% {
+        transform: translateX(-50%);
+    }
+
+    70% {
+        transform: translateX(-50%);
+    }
+
+    75% {
+        transform: translateX(-75%);
+    }
+
+    95% {
+        transform: translateX(-75%);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+/* ===== THẺ PHÒNG (ĐỒNG BỘ VỚI WEB CHÍNH) ===== */
+.room_card_section {
+    width: 80%;
+    margin: 4rem auto;
+    background: #F9F3EF; /* cùng tone nền */
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+    border: solid 3px rgba(0,0,0,0.15);
+}
+
+.room_card_title {
+    position: relative;
+    background: #A79277;
+    font-family: 'Playfair Display', serif;
+    color: #EAD8C0;
+    font-size: 2.5rem;
+    font-weight: 700;
+    padding: 0.6rem 2rem;
+    border-radius: 12px;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    z-index: 15;
+    border: solid 3px rgba(0, 0, 0, 0.2);
+    display: inline-block;
+    margin: -3rem auto 2rem auto;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+
+/* Grid 3 cột (2 hàng) */
+.room_card_grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    justify-content: center;
+    align-items: stretch;
+}
+
+/* Card từng phòng */
+.room_card_item {
+    background: #fff;
+    border-radius: 16px;
+    border: 2px solid rgba(0,0,0,0.2);
+    box-shadow: -10px 4px 15px rgba(0,0,0,0.3);
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+    .room_card_item:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    .room_card_item img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 1rem;
+        border: 2px solid rgba(0,0,0,0.2);
+    }
+
+    .room_card_item h3 {
+        font-size: 1.3rem;
+        color: #1B3C53;
+        margin: 0.5rem 0;
+        font-weight: 700;
+        font-family: 'Playfair Display', serif;
+    }
+
+    .room_card_item p {
+        font-size: 1rem;
+        color: #2c251c;
+        font-family: 'Roboto', sans-serif;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+        flex-grow: 1;
+    }
+
+.room_card_btn {
+    display: inline-block;
+    background: #A79277;
+    color: #fff;
+    text-decoration: none;
+    padding: 0.6rem 1.5rem;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    font-family: 'Roboto', sans-serif;
+    box-shadow: 3px 3px 6px rgba(0,0,0,0.25);
+}
+
+    .room_card_btn:hover {
+        background: #7e6e59;
+        color: #EAD8C0;
+        transform: translateY(-3px);
+    }
+
+/* ===========================
+   🏡 ĐẶT PHÒNG (giống section tác giả)
+=========================== */
+.booking_section_room {
+    position: relative;
+    width: 100%;
+    background: #7e6e59; /* nền nâu nhẹ như section tác giả */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.booking_room_title {
+    position: relative;
+    background: #A79277;
+    font-family: 'Playfair Display', serif;
+    color: #EAD8C0;
+    font-size: 2.5rem;
+    font-weight: 700;
+    top: -2rem;
+    padding: 0.6rem 2rem;
+    border-radius: 12px;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    z-index: 15;
+    border: solid 3px rgba(0,0,0,0.2);
+}
+
+/* Hộp nội dung chính */
+.booking_room_container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    width: min(90%, 1100px);
+    background: rgba(255, 254, 254, 0.35);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), 0 -4px 10px rgba(255, 255, 255, 0.2), inset 0 1px 3px rgba(255, 255, 255, 0.3);
+    border: solid 3px rgba(0,0,0,0.2);
+    transition: all 0.4s ease;
+    margin-bottom: 2rem;
+}
+
+/* Hai khối con */
+.booking_user_info,
+.booking_room_form {
+    flex: 1 1 350px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: inset 2px 2px 6px rgba(0,0,0,0.2), inset -2px -2px 6px rgba(255,255,255,0.15);
+    border: solid 1px rgba(255,255,255,0.4);
+}
+
+    .booking_user_info h3,
+    .booking_room_form h3 {
+        font-family: 'Playfair Display', serif;
+        color: #1B3C53;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        text-align: center;
+    }
+
+    .booking_user_info p {
+        margin-bottom: 10px;
+        font-size: 1rem;
+        color: #2c251c;
+        font-family: 'Roboto', sans-serif;
+    }
+
+    /* Form nhập */
+    .booking_room_form label {
+        display: block;
+        margin-top: 10px;
+        font-weight: 600;
+        color: #2c251c;
+        font-family: 'Roboto', sans-serif;
+    }
+
+    .booking_room_form select,
+    .booking_room_form input[type="date"] {
+        width: 100%;
+        padding: 10px 12px;
+        margin-top: 6px;
+        border-radius: 10px;
+        border: 1px solid rgba(0,0,0,0.2);
+        background: rgba(255,255,255,0.9);
+        font-family: 'Roboto', sans-serif;
+        transition: 0.3s;
+    }
+
+        .booking_room_form select:focus,
+        .booking_room_form input[type="date"]:focus {
+            border-color: #A79277;
+            box-shadow: 0 0 6px rgba(167, 146, 119, 0.5);
+        }
+
+/* Nút gửi */
+.booking_room_btn {
+    margin-top: 1.5rem;
+    width: 100%;
+    background: #A79277;
+    color: #fff;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Roboto', sans-serif;
+    transition: all 0.3s ease;
+    box-shadow: 3px 3px 8px rgba(0,0,0,0.3);
+}
+
+    .booking_room_btn:hover {
+        background: #7e6e59;
+        color: #EAD8C0;
+        transform: translateY(-3px);
+    }
+
+/* =============================
+   💬 REVIEW SECTION - Ngang
+   ============================= */
+.review_section {
+    text-align: center;
+    width: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url("../img/Ranking.jpg") center/cover no-repeat;
+    backdrop-filter: blur(10px);
+    box-shadow: inset 0 10px 30px rgba(0, 0, 0, 0.6), inset 0 -10px 20px rgba(255, 255, 255, 0.15); /* 👈 hiệu ứng lõm */
+    border-top: 3px solid rgba(255, 255, 255, 0.2);
+    border-bottom: 3px solid rgba(0, 0, 0, 0.4);
+    padding: 3rem 2rem;
+    position: relative;
+}
+
+
+.review_title {
+    font-size: 2rem;
+    font-family: 'Playfair Display', serif;
+    color: #EAD8C0;
+    margin-bottom: 2rem;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+/* Hàng ngang 5 ô */
+.review_row {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch; /* đồng bộ chiều cao các card */
+    gap: 1.5rem;
+}
+
+/* Ô đánh giá bình thường */
+.review_card {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 2px 6px rgba(255, 255, 255, 0.25);
+    padding: 1rem;
+    font-family: 'Roboto', sans-serif;
+    color: #EAD8C0;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    /* Chia bố cục 20% - 20% - 60% trong card */
+    .review_card .review_user {
+        flex: 0 0 20%;
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+    }
+
+        .review_card .review_user img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255,255,255,0.4);
+        }
+
+        .review_card .review_user h4 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+    .review_card .review_stars {
+        flex: 0 0 20%;
+        display: flex;
+        align-items: center;
+        color: gold;
+        font-size: 1.1rem;
+    }
+
+    .review_card .review_text {
+        flex: 1 1 60%;
+        font-size: 1rem;
+        line-height: 1.6;
+        font-family: 'Roboto', sans-serif;
+        color: #EAD8C0;
+    }
+
+/* Card form lớn hơn một chút */
+.review_form_card {
+    flex: 1.4;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 2px 6px rgba(255, 255, 255, 0.25);
+    padding: 1.5rem;
+    font-family: 'Roboto', sans-serif;
+    color: #EAD8C0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .review_form_card h3 {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+    }
+
+/* Form trong ô giữa */
+.review_form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+    .review_form input,
+    .review_form textarea {
+        border: none;
+        border-radius: 10px;
+        padding: 0.7rem;
+        font-size: 0.95rem;
+        background: rgba(255, 255, 255, 0.9);
+        outline: none;
+    }
+
+    .review_form textarea {
+        resize: none;
+    }
+
+/* Sao trong form */
+.stars_input {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: center;
+    gap: 5px;
+    font-size: 1.3rem;
+}
+
+    .stars_input input {
+        display: none;
+    }
+
+    .stars_input label {
+        color: #bbb;
+        cursor: pointer;
+        transition: color 0.2s;
+    }
+
+        .stars_input input:checked ~ label,
+        .stars_input label:hover,
+        .stars_input label:hover ~ label {
+            color: gold;
+        }
+
+/* Nút gửi */
+.submit_btn {
+    background: #A79277;
+    color: #fff;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+    .submit_btn:hover {
+        background: #8b715f;
+        transform: translateY(-2px);
+    }
+
+/* Khi form biến thành card đánh giá thật */
+.review_card.generated_card {
+    flex: 1.4;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    text-align: left;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 2px 6px rgba(255, 255, 255, 0.25);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+/* User info */
+.generated_card .review_user {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.8rem;
+}
+
+    .generated_card .review_user img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.5);
+        object-fit: cover;
+    }
+
+    .generated_card .review_user h4 {
+        font-size: 1rem;
+        font-weight: 600;
+    }
+
+/* Stars & text */
+.generated_card .review_stars {
+    color: gold;
+    font-size: 1.2rem;
+    margin-bottom: 0.6rem;
+}
+
+.generated_card .review_text {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #f0e6d8;
+}
+
+/* Hiệu ứng chuyển mượt */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}

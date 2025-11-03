@@ -1,0 +1,306 @@
+﻿@model IEnumerable<QLThuvien.Models.DanhMucSach>
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+    @* <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"> *@
+}
+
+<main class="main_box">
+
+    <!-- ============ 🏠 SLOGAN TRANG CHỦ ============ -->
+    <section class="home_wrapper">
+        <div class="home_container">
+            <div class="home_data">
+                <h1 class="home_title">Lạc Hồng Thư</h1>
+                <p class="home_description">
+                    Không gian cho tinh thần – nơi hội tụ tri thức và mang đến trải nghiệm đọc sách hiện đại.
+                </p>
+                <a asp-controller="Home" asp-action="premium" class="button">Đăng ký ngay</a>
+            </div>
+
+            <div class="home_img">
+                <div class="home_swiper">
+                    <article class="home_article"><a asp-controller="Home" asp-action="product"><img src="img/bia_sach_4.jpg" alt="Sách 1"></a></article>
+                    <article class="home_article"><a asp-controller="Home" asp-action="product"><img src="img/bia_sach_5.jpg" alt="Sách 1"></a></article>
+                    <article class="home_article"><a asp-controller="Home" asp-action="product"><img src="img/bia_sach_6.jpg" alt="Sách 1"></a></article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ 📚 TÁC PHẨM NỔI BẬT (static) ============ -->
+    <section>
+        <div class="featured_section">
+            <h2 class="featured_title">Tác phẩm nổi bật</h2>
+
+            <div class="featured_grid">
+                <article class="featured_card"><a asp-controller="Home" asp-action="product"><img src="img/bia_sach_6.jpg" alt="Sách 1"></a></article>
+                <article class="featured_card"><a asp-controller="Home" asp-action="product"><img src="img/bia_sach_7.jpg" alt="Sách 1"></a></article>
+                <article class="featured_card"><a asp-controller="Home" asp-action="product"><img src="img/bia_sach_8.jpg" alt="Sách 1"></a></article>
+                <article class="featured_card"><a asp-controller="Home" asp-action="product"><img src="img/bia_sach_9.jpg" alt="Sách 1"></a></article>
+                <article class="featured_card"><a asp-controller="Home" asp-action="product"><img src="img/bia_sach_10.jpg" alt="Sách 1"></a></article>
+                <article class="featured_card"><a asp-controller="Home" asp-action="product"><img src="img/bia_sach_11.jpg" alt="Sách 1"></a></article>
+
+            </div>
+
+                <a asp-area="" asp-controller="Home" asp-action="category" asp-route-tab="category" class="add_book_btn_section">
+                    <i class="fa-solid fa-plus"></i> Thêm tác phẩm
+                </a>
+        </div>
+    </section>
+
+    <!-- ============ 🆕 TÁC PHẨM MỚI (động từ Model) ============ -->
+    <section>
+        <div class="featured_section">
+            <h2 class="featured_title">Tác phẩm mới</h2>
+
+            <div class="featured_grid">
+                @if (Model == null || !Model.Any())
+                {
+                    <!-- Không có dữ liệu: hiển thị 6 placeholder -->
+                    @for (int i = 0; i < 6; i++)
+                    {
+                        <div class="featured_card">
+                            <img src="~/img/placeholder-3x4.png" alt="Chưa có dữ liệu" />
+                        </div>
+                    }
+                }
+                else
+                {
+                    @foreach (var s in Model.Take(6))
+                    {
+                        <div class="featured_card" title="@s.TenSach">
+                            <a asp-controller="Sach" asp-action="Detail" asp-route-id="@s.Id">
+                                <img src="@(string.IsNullOrWhiteSpace(s.AnhBiaUrl) ? Url.Content("~/img/placeholder-3x4.jpg") : s.AnhBiaUrl)"
+                                     alt="@s.TenSach" />
+                            </a>
+                        </div>
+                    }
+                }
+            </div>
+            <a asp-area="" asp-controller="Home" asp-action="category" asp-route-tab="category" class="add_book_btn_section">
+                <i class="fa-solid fa-plus"></i> Thêm tác phẩm
+            </a>
+        </div>
+    </section>
+
+    <!-- ============ ✍️ TÁC GIẢ NỔI BẬT ============ -->
+    <section>
+        <div class="author_section">
+            <h2 class="author_title">Tác giả nổi bật</h2>
+
+            <div class="author_box">
+                <div class="author_left">
+                    <img src="~/img/nguyennhatanh.jpg" alt="Nguyễn Nhật Ánh">
+                </div>
+
+                <div class="author_right">
+                    <h3 class="author_name">Nguyễn Nhật Ánh</h3>
+                    <p class="author_description">
+                        Nhà văn nổi tiếng với những tác phẩm dành cho tuổi mới lớn, mang đậm nét hồn nhiên và sâu sắc về cuộc sống.
+                    </p>
+
+                    <div class="author_books">
+                        <div class="book_item"><img src="~/img/cogaidentuhomqua.jpg" alt="Cô gái đến từ hôm qua"></div>
+                        <div class="book_item"><img src="~/img/diquahoacuc.jpg" alt="Đi qua hoa cúc"></div>
+                        <div class="book_item"><img src="~/img/ngayxua.jpg" alt="Ngày xưa có một chuyện tình"></div>
+                        <div class="book_item"><img src="~/img/oke13.jpg" alt="Mắt kính đom đóm"></div>
+                    </div>
+                        <a asp-area="" asp-controller="Home" asp-action="category" asp-route-tab="category" class="add_book_btn_section">
+                            <i class="fa-solid fa-plus"></i> Thêm tác phẩm
+                        </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ PHÒNG ĐỌC ============ -->
+    <section>
+        <div class="room_section">
+            <h2 class="room_title">Phòng đọc</h2>
+
+            <div class="room_slider">
+                <div class="room_track">
+                    <div class="room_card"><img src="~/img/solo desk.jpg" alt="Phòng cá nhân"></div>
+                    <div class="room_card"><img src="~/img/Group Table.jpg" alt="Phòng nhóm"></div>
+                    <div class="room_card"><img src="~/img/PC Desk.jpg" alt="Phòng PC"></div>
+                    <div class="room_card"><img src="~/img/Private Room (8).jpg" alt="Phòng riêng"></div>
+                    <div class="room_card"><img src="~/img/Window Desk.jpg" alt="Bàn cửa sổ"></div>
+                    <div class="room_card"><img src="~/img/VIP Soundproof Room.jpg" alt="Phòng VIP"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ THẺ PHÒNG ============ -->
+    <section>
+        <div class="room_card_section">
+            <h2 class="room_card_title">Thẻ phòng đọc</h2>
+
+            <div class="room_card_grid">
+                <div class="room_card_item">
+                    <h3>Phòng cá nhân</h3>
+                    <img src="~/img/solo desk.jpg" alt="Phòng cá nhân">
+                    <p>Không gian yên tĩnh, phù hợp cho người muốn tập trung.</p>
+                    <a asp-area="" asp-controller="Phong" asp-action="Index" asp-route-tab="Index" class="room_card_btn" title="Phong">Đặt ngay</a>
+                    @* <a href="#" class="room_card_btn">Đặt ngay</a> *@
+                </div>
+
+                <div class="room_card_item">
+                    <h3>Phòng nhóm</h3>
+                    <img src="~/img/Group Table.jpg" alt="Phòng nhóm">
+                    <p>Không gian thảo luận và làm việc nhóm tiện nghi.</p>
+                    <a asp-area="" asp-controller="Phong" asp-action="Index" asp-route-tab="Index" class="room_card_btn" title="Phong">Đặt ngay</a>
+                    @* <a href="#" class="room_card_btn">Đặt ngay</a> *@
+                </div>
+
+                <div class="room_card_item">
+                    <h3>Phòng riêng</h3>
+                    <img src="~/img/Private Room (8).jpg" alt="Phòng riêng">
+                    <p>Dành cho bạn đọc cần sự riêng tư và yên tĩnh tuyệt đối.</p>
+                    <a asp-area="" asp-controller="Phong" asp-action="Index" asp-route-tab="Index" class="room_card_btn" title="Phong">Đặt ngay</a>
+                    @* <a href="#" class="room_card_btn">Đặt ngay</a> *@
+                </div>
+
+                <div class="room_card_item">
+                    <h3>Bàn cửa sổ</h3>
+                    <img src="~/img/Window Desk.jpg" alt="Bàn cửa sổ">
+                    <p>Hưởng trọn ánh sáng tự nhiên, ngắm nhìn khung cảnh bên ngoài.</p>
+                    <a asp-area="" asp-controller="Phong" asp-action="Index" asp-route-tab="Index" class="room_card_btn" title="Phong">Đặt ngay</a>
+                    @* <a href="#" class="room_card_btn">Đặt ngay</a> *@
+                </div>
+
+                <div class="room_card_item">
+                    <h3>Phòng PC</h3>
+                    <img src="~/img/PC Desk.jpg" alt="Phòng PC">
+                    <p>Trang bị máy tính cấu hình mạnh, kết nối internet tốc độ cao.</p>
+                    <a asp-area="" asp-controller="Phong" asp-action="Index" asp-route-tab="Index" class="room_card_btn" title="Phong">Đặt ngay</a>
+                </div>
+
+                <div class="room_card_item">
+                    <h3>Phòng VIP</h3>
+                    <img src="~/img/VIP Soundproof Room.jpg" alt="Phòng VIP">
+                    <p>Không gian cao cấp, cách âm hoàn hảo, phục vụ chuyên nghiệp.</p>
+                    <a asp-area="" asp-controller="Phong" asp-action="Index" asp-route-tab="Index" class="room_card_btn" title="Phong">Đặt ngay</a>
+                    @* <a href="#" class="room_card_btn">Đặt ngay</a> *@
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ 🗓️ ĐẶT PHÒNG ============ -->
+    <section class="booking_section_room">
+        <h2 class="booking_room_title">Đặt phòng đọc</h2>
+
+        <div class="booking_room_container">
+            <div class="booking_user_info">
+                <h3>Thông tin của bạn</h3>
+                <p><strong>Tên:</strong> Nguyễn Văn A</p>
+                <p><strong>Số điện thoại:</strong> 0987 654 321</p>
+                <p><strong>Cấp độ thẻ:</strong> Thẻ Vàng</p>
+            </div>
+
+            <div class="booking_room_form">
+                <h3>Thông tin đặt phòng</h3>
+                <form id="bookingForm">
+                    <label for="roomType">Loại phòng:</label>
+                    <select id="roomType" name="roomType" required>
+                        <option value="">-- Chọn loại phòng --</option>
+                        <option value="phong-ca-nhan">Phòng cá nhân</option>
+                        <option value="phong-nhom">Phòng nhóm</option>
+                        <option value="phong-rieng">Phòng riêng</option>
+                        <option value="ban-cua-so">Bàn cửa sổ</option>
+                        <option value="phong-pc">Phòng PC</option>
+                        <option value="phong-vip">Phòng VIP</option>
+                    </select>
+
+                    <label for="date">Ngày:</label>
+                    <input type="date" id="date" name="date" required>
+
+                    <label for="session">Buổi:</label>
+                    <select id="session" name="session" required>
+                        <option value="">-- Chọn buổi --</option>
+                        <option value="sang">Sáng (8:00 - 11:00)</option>
+                        <option value="trua">Trưa (13:00 - 16:00)</option>
+                        <option value="chieu">Chiều (17:00 - 20:00)</option>
+                    </select>
+
+                    <button type="submit" class="booking_room_btn">Xác nhận đặt phòng</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ ⭐ REVIEW SECTION ============ -->
+    <section>
+        <div class="review_section">
+            <h2 class="review_title">Đánh giá từ độc giả</h2>
+
+            <div class="review_row">
+                <div class="review_card glass">
+                    <div class="review_user">
+                        <img src="~/img/user1.jpg" alt="Người dùng 1">
+                        <h4>Minh Anh</h4>
+                    </div>
+                    <div class="review_stars">★★★★★</div>
+                    <p class="review_text">Không gian đọc sách rất yên tĩnh và thoải mái, nhân viên thân thiện!</p>
+                </div>
+
+                <div class="review_card glass">
+                    <div class="review_user">
+                        <img src="~/img/user2.jpg" alt="Người dùng 2">
+                        <h4>Hải Đăng</h4>
+                    </div>
+                    <div class="review_stars">★★★★☆</div>
+                    <p class="review_text">Phòng nhóm rộng rãi, ánh sáng đẹp. Sẽ quay lại lần sau!</p>
+                </div>
+
+                <div class="review_form_card glass">
+                    <h3>Gửi đánh giá của bạn</h3>
+                    <form class="review_form">
+                        <input type="text" placeholder="Tên của bạn..." required>
+                        <textarea placeholder="Chia sẻ cảm nhận..." rows="3" required></textarea>
+
+                        <div class="stars_input">
+                            <input type="radio" name="rating" id="star5"><label for="star5">★</label>
+                            <input type="radio" name="rating" id="star4"><label for="star4">★</label>
+                            <input type="radio" name="rating" id="star3"><label for="star3">★</label>
+                            <input type="radio" name="rating" id="star2"><label for="star2">★</label>
+                            <input type="radio" name="rating" id="star1"><label for="star1">★</label>
+                        </div>
+
+                        <button type="submit" class="submit_btn">
+                            <i class="fa-solid fa-paper-plane"></i> Gửi
+                        </button>
+                    </form>
+                </div>
+
+                <div class="review_card glass">
+                    <div class="review_user">
+                        <img src="~/img/user3.jpg" alt="Người dùng 3">
+                        <h4>Thu Hà</h4>
+                    </div>
+                    <div class="review_stars">★★★★★</div>
+                    <p class="review_text">Kho sách phong phú, hệ thống mượn trả rất tiện lợi. Yêu thích nơi này!</p>
+                </div>
+
+                <div class="review_card glass">
+                    <div class="review_user">
+                        <img src="~/img/user4.jpg" alt="Người dùng 4">
+                        <h4>Quốc Bảo</h4>
+                    </div>
+                    <div class="review_stars">★★★★☆</div>
+                    <p class="review_text">Phòng VIP thật tuyệt vời, yên tĩnh và sang trọng!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+@section Scripts {
+    <script src="~/js/home.js" asp-append-version="true"></script>
+}

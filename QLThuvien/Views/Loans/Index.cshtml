@@ -1,0 +1,52 @@
+﻿@model IEnumerable<QLThuvien.Models.MuonTra>
+@{
+    ViewData["Title"] = "Sách đang mượn";
+}
+<h3>📘 Sách đang mượn</h3>
+
+@if (ViewBag.Err != null)
+{
+    <p>@ViewBag.Err</p>
+}
+
+@if (!Model.Any())
+{
+    <p>"Bạn chưa mượn cuốn nào."</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Tiêu đề</th>
+                <th>Mã vạch</th>
+                <th>Ngày mượn</th>
+                <th>Hạn trả</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var m in Model)
+            {
+                <tr>
+                    <td>@m.BanTheSach.DanhMucSach.TenSach</td>
+                    <td>@m.BanTheSach.MaVach</td>
+                    <td>@m.NgayMuon.ToString("dd/MM/yyyy")</td>
+                    <td>@m.DueDate.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        <form asp-controller="Loans" asp-action="Renew" method="post" style="display:inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="muonTraId" value="@m.Id" />
+                            <button class="btn btn-warning btn-sm" type="submit">Gia hạn</button>
+                        </form>
+                        <form asp-controller="Loans" asp-action="Return" method="post" style="display:inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="muonTraId" value="@m.Id" />
+                            <button class="btn btn-success btn-sm" type="submit">Trả sách</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

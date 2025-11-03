@@ -1,0 +1,113 @@
+﻿@model QLThuvien.Models.DanhMucSach
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    ViewData["Title"] = "Cập nhật đầu sách";
+}
+
+<div class="container" style="padding:2rem;">
+    <h2>Cập nhật đầu sách</h2>
+
+    <form asp-area="Admin"
+          asp-controller="DanhMucSaches"
+          asp-action="Edit"
+          asp-route-id="@Model.Id"
+          method="post"
+          enctype="multipart/form-data"
+          class="form">
+
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+        @Html.HiddenFor(m => m.Id)
+
+        <div class="form-content">
+            <!-- Nhóm sách -->
+            <div class="form-group">
+                <label asp-for="NhomSachId"></label>
+                <select asp-for="NhomSachId"
+                        asp-items="@((IEnumerable<SelectListItem>)ViewBag.NhomSachId)">
+                    <option value="">-- Chọn nhóm --</option>
+                </select>
+                <span asp-validation-for="NhomSachId" class="text-danger"></span>
+            </div>
+
+            <!-- Mã sách -->
+            <div class="form-group">
+                <label asp-for="MaSach"></label>
+                <input asp-for="MaSach" />
+                <span asp-validation-for="MaSach" class="text-danger"></span>
+            </div>
+
+            <!-- Tên sách -->
+            <div class="form-group">
+                <label asp-for="TenSach"></label>
+                <input asp-for="TenSach" />
+                <span asp-validation-for="TenSach" class="text-danger"></span>
+            </div>
+
+            <!-- Tác giả -->
+            <div class="form-group">
+                <label asp-for="TacGia"></label>
+                <input asp-for="TacGia" />
+                <span asp-validation-for="TacGia" class="text-danger"></span>
+            </div>
+
+            <!-- Đơn giá -->
+            <div class="form-group">
+                <label asp-for="DonGia"></label>
+                <input asp-for="DonGia" type="number" step="0.01" min="0" />
+                <span asp-validation-for="DonGia" class="text-danger"></span>
+            </div>
+
+            <!-- Số lượng tồn -->
+            <div class="form-group">
+                <label asp-for="Slton"></label>
+                <input asp-for="Slton" type="number" min="0" />
+                <span asp-validation-for="Slton" class="text-danger"></span>
+            </div>
+
+            <!-- Vị trí kệ -->
+            <div class="form-group">
+                <label asp-for="ViTriKe"></label>
+                <input asp-for="ViTriKe" />
+                <span asp-validation-for="ViTriKe" class="text-danger"></span>
+            </div>
+
+            <!-- Mô tả -->
+            <div class="form-group" style="flex:1 1 100%;">
+                <label asp-for="Mota"></label>
+                <textarea asp-for="Mota" rows="3"></textarea>
+                <span asp-validation-for="Mota" class="text-danger"></span>
+            </div>
+
+            <!-- Ảnh bìa hiện tại -->
+            <div class="form-group" style="flex:1 1 100%;">
+                <label>Ảnh bìa hiện tại</label>
+                @{
+                    var thumb = string.IsNullOrWhiteSpace(Model.AnhBiaUrl)
+                    ? Url.Content("~/img/placeholder-3x4.png")
+                    : Model.AnhBiaUrl;
+                }
+                <img src="@thumb"
+                     alt="Ảnh bìa"
+                     style="max-height:160px;border:1px solid #ddd;border-radius:4px" />
+            </div>
+
+            <!-- Chọn ảnh bìa mới -->
+            <div class="form-group">
+                <label>Chọn ảnh bìa mới</label>
+                <input type="file" name="AnhBiaFile" accept="image/*" />
+                @Html.ValidationMessage("AnhBiaFile", null, new { @class = "text-danger" })
+                @Html.HiddenFor(m => m.AnhBiaUrl) <!-- giữ ảnh cũ nếu không upload -->
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-save">Lưu</button>
+            <a asp-area="Admin" asp-controller="DanhMucSaches" asp-action="Index" class="btn-cancel no-underline">Quay lại</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

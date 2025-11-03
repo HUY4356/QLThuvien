@@ -1,0 +1,231 @@
+﻿@* Views/Shared/_Layout.cshtml *@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - QLThuvien</title>
+
+
+    @* <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap-grid.css" asp-append-version="true" /> *@
+    <link rel="stylesheet" href="~/css/product.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/datphong.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/category.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/payment.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Header.css" asp-append-version="true" />
+    @* <link rel="stylesheet" href="~/css/premium.css" asp-append-version="true" /> *@
+    <link href="~/css/Footer.css" rel="stylesheet" asp-append-version="true" />
+    <link rel="stylesheet" href="~/QLThuvien.styles.css" asp-append-version="true" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Roboto:wght@400;500&display=swap"
+          rel="stylesheet">
+    @await RenderSectionAsync("Styles", required: false)
+
+</head>
+<body>
+    <header class="header">
+        <nav class="header-nav" aria-label="Thanh điều hướng chính">
+            <!-- ===== Menu Trái ===== -->
+            <ul class="header-menu header-left">
+                <!-- Logo + Home -->
+                <li>
+                    <a asp-area="" asp-controller="Home" asp-action="Index" title="Home" aria-label="Trang chủ">
+                        <i class="fa-solid fa-book-open-reader fa-2xl"></i>
+                    </a>
+                </li>
+                <li><a asp-area="" asp-controller="Home" asp-action="Index" class="menu-home" title="Home">Home</a></li>
+
+                <!-- Category Mega Menu -->
+                <li class="category-btn">
+                    <a href="#" title="Category" aria-haspopup="true" aria-expanded="false">Category</a>
+                    <div class="category-menu" role="menu">
+                        <div class="category-left">
+                            <ul>
+                                <li data-target="domestic"><i class="fa-solid fa-book"></i> Sách Trong Nước</li>
+                                <li data-target="foreign"><i class="fa-solid fa-globe"></i> Sách Ngoại Văn</li>
+                                <li data-target="stationery"><i class="fa-solid fa-pen"></i> Văn Phòng Phẩm</li>
+                                <li data-target="gifts"><i class="fa-solid fa-gift"></i> Quà Tặng</li>
+                                <li data-target="tech"><i class="fa-solid fa-microchip"></i> Thiết Bị Công Nghệ</li>
+                            </ul>
+                        </div>
+
+                        <!-- Cột phải -->
+                        <div class="category-right">
+
+                            <!-- Sách Trong Nước -->
+                            <div class="subcategory active" id="domestic">
+                                <h3>Sách Trong Nước</h3>
+                                <div class="columns">
+                                    <ul>
+                                        <li>Văn Học</li>
+                                        <li>Tiểu Thuyết</li>
+                                        <li>Light Novel</li>
+                                        <li>Ngôn Tình</li>
+                                        <li><a href="#">Xem tất cả</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Sách Ngoại Văn -->
+                            <div class="subcategory" id="foreign">
+                                <h3>Sách Ngoại Văn</h3>
+                                <div class="columns">
+                                    <ul>
+                                        <li>English Books</li>
+                                        <li>Japanese Books</li>
+                                        <li>Children’s Books</li>
+                                        <li>Comics & Manga</li>
+                                        <li><a href="#">Xem tất cả</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Văn Phòng Phẩm -->
+                            <div class="subcategory" id="stationery">
+                                <h3>Văn Phòng Phẩm</h3>
+                                <div class="columns">
+                                    <ul>
+                                        <li>Bút Viết</li>
+                                        <li>Sổ Tay</li>
+                                        <li>Bìa Hồ Sơ</li>
+                                        <li>Giấy In</li>
+                                        <li><a href="#">Xem tất cả</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Quà Tặng -->
+                            <div class="subcategory" id="gifts">
+                                <h3>Quà Tặng</h3>
+                                <div class="columns">
+                                    <ul>
+                                        <li>Thiệp</li>
+                                        <li>Đồ Trang Trí</li>
+                                        <li>Đồ Lưu Niệm</li>
+                                        <li>Đồ Handmade</li>
+                                        <li><a href="#">Xem tất cả</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Thiết Bị Công Nghệ -->
+                            <div class="subcategory" id="tech">
+                                <h3>Thiết Bị Công Nghệ</h3>
+                                <div class="columns">
+                                    <ul>
+                                        <li>Tai Nghe</li>
+                                        <li>Bàn Phím</li>
+                                        <li>Chuột Máy Tính</li>
+                                        <li>Cáp Sạc</li>
+                                        <li><a href="#">Xem tất cả</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+                <li><a asp-area="" asp-controller="Phong" asp-action="Index" asp-route-tab="Index" class="menu-Index" title="Phong">Rent</a></li>
+                <li><a asp-area="" asp-controller="Home" asp-action="premium" asp-route-tab="premium" class="menu-premium" title="premium">Premium</a></li>
+            </ul>
+
+            <!-- ===== Menu Phải ===== -->
+            <ul class="header-menu header-right">
+                <form method="get" asp-area="" asp-controller="Home" asp-action="Index" class="header-search" role="search">
+                    <input type="text" name="search" placeholder="Tìm sản phẩm..." required />
+                    <button type="submit" title="Search" class="search-btn" aria-label="Tìm kiếm">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </form>
+
+                <!-- Khu đăng nhập/đăng xuất + link Quản trị -->
+                <partial name="_HeaderLoginPartial" />
+            </ul>
+        </nav>
+    </header>
+
+    <div class="page-container">
+        @if (TempData["Ok"] != null)
+        {
+            <div class="alert alert-success mt-3">@TempData["Ok"]</div>
+        }
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+
+    <div class="container">
+        @* Thông báo thành công dùng TempData["Ok"] nếu có *@
+        @if (TempData["Ok"] != null)
+        {
+            <div class="alert alert-success mt-3">@TempData["Ok"]</div>
+        }
+
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column footer-nav">
+                <h3 class="footer-tag">Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html?rent">Rent</a></li>
+                    <li><a href="index.html?account">Account</a></li>
+                    <li><a href="index.html?fearture">Fearture</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column footer-nav">
+                <h3 class="footer-tag">Help</h3>
+                <ul>
+                    <li><a href="index.html?get_help">Get help</a></li>
+                    <li><a href="index.html?returns">Returns</a></li>
+                    <li><a href="index.html?payment_options">Payment Options</a></li>
+                    <li><a href="index.html?contact_us">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column footer-contact">
+                <h3 class="footer-tag">Contact Us</h3>
+                <p> 456 Knowledge Avenue, Ninh kieu, CT 10001</p>
+                <p> Phone: 0824 699 881</p>
+                <p> Email: LHT_library@gmail.com</p>
+            </div>
+
+            <div class="footer-column footer-newsletter">
+                <h3 class="footer-tag">Newsletter</h3>
+                <p>Subscribe for exclusive deals & new releases.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');" autocomplete="off">
+                    <input type="email" placeholder="Your email address" required />
+                    <button type="submit">Subscribe</button>
+                </form>
+                <div class="footer-social" style="padding: 10px;">
+                    <a href="#" aria-label="Facebook" title="Facebook" target="_blank"><i class="fa-brands fa-facebook-f fa-2xl"></i></a>
+                    <a href="#" aria-label="Twitter" title="Twitter" target="_blank"><i class="fa-brands fa-twitter fa-2xl "></i></a>
+                    <a href="#" aria-label="Instagram" title="Instagram" target="_blank"><i class="fa-brands fa-instagram fa-2xl"></i></a>
+                    <a href="#" aria-label="LinkedIn" title="LinkedIn" target="_blank"><i class="fa-brands fa-linkedin-in fa-2xl"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    @* <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>*@
+
+    <script src="~/js/Phong.js" asp-append-version="true"></script>
+    <script src="~/js/product.js" asp-append-version="true"></script>
+    <script src="~/js/Header.js" asp-append-version="true"></script>
+    <script src="~/js/Home.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,71 @@
+﻿@model QLThuvien.Models.ViPhamUser
+@{
+    ViewData["Title"] = "Thêm Vi phạm";
+    // Layout = "_AdminLayout"; // Đã được set trong _ViewStart.cshtml
+}
+
+<!-- Thư viện CSS riêng (Select2) -->
+@section Styles {
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" />
+}
+
+<div class="container vipham-form-container">
+    <h2>Thêm mới Bản ghi Vi phạm</h2>
+    <p>Tạo bản ghi vi phạm lần đầu cho một người dùng.</p>
+
+    <form asp-action="Create" method="post" class="vipham-form">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <!-- Chọn User -->
+        <div class="mb-3">
+            <label asp-for="UserId" class="form-label fw-bold">Người dùng</label>
+            <select asp-for="UserId" class="form-select" id="userSelect" asp-items="@ViewBag.UserList">
+                <option value="">-- Chọn người dùng --</option>
+            </select>
+            <span asp-validation-for="UserId" class="text-danger"></span>
+            <div class="form-text">Chỉ hiển thị các user chưa có bản ghi vi phạm.</div>
+        </div>
+
+        <!-- Số lần No Show -->
+        <div class="mb-3">
+            <label asp-for="CountNoShow" class="form-label">Số lần không đến</label>
+            <input asp-for="CountNoShow" class="form-control" type="number" min="0" value="0" />
+            <span asp-validation-for="CountNoShow" class="text-danger"></span>
+        </div>
+
+        <!-- Số lần Trễ Hạn -->
+        <div class="mb-3">
+            <label asp-for="CountTreHan" class="form-label">Số lần trễ hạn</label>
+            <input asp-for="CountTreHan" class="form-control" type="number" min="0" value="0" />
+            <span asp-validation-for="CountTreHan" class="text-danger"></span>
+        </div>
+
+        <!-- Nút bấm -->
+        <div class="vipham-form-actions">
+            <button type="submit" class="btn btn-save">
+                <i class="fa fa-save"></i> Lưu
+            </button>
+            <a asp-action="Index" class="btn btn-cancel">
+                <i class="fa fa-times-circle"></i> Hủy
+            </a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <!-- Script JS riêng cho trang này (jQuery đã có trong Layout) -->
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Kích hoạt Select2
+            $('#userSelect').select2({
+                theme: "bootstrap-5",
+                placeholder: "-- Chọn người dùng --",
+                width: '100%' // Đảm bảo Select2 chiếm đủ chiều rộng
+            });
+        });
+    </script>
+}
+

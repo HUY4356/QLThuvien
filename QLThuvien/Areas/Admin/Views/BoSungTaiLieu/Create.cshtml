@@ -1,0 +1,76 @@
+﻿@model QLThuvien.Models.BoSungTaiLieu
+@{
+    ViewData["Title"] = "Tạo đề xuất bổ sung";
+}
+
+<main class="app-content">
+    <div class="admin-page">
+
+        <!-- Tiêu đề giữa trang -->
+        <div class="page-header">
+            <div></div>
+            <h1>@ViewData["Title"]</h1>
+            <div></div>
+        </div>
+
+        <div class="card">
+            <div class="card-toolbar">
+
+                <a asp-area="Admin" asp-controller="BoSungTaiLieu" asp-action="Index"
+                   class="btn btn-light border no-underline">← Danh sách</a>
+            </div>
+
+            <div class="p-3">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <form asp-area="Admin" asp-controller="BoSungTaiLieu" asp-action="Create" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <table class="table-list table-add">
+                        <tbody>
+                            <tr>
+                                <th>Đề xuất</th>
+                                <td>
+                                    <input asp-for="DeXuat" class="form-control" />
+                                    <span asp-validation-for="DeXuat" class="text-danger small"></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Xử lý (dự kiến)</th>
+                                <td>
+                                    <input asp-for="XuLy" class="form-control" />
+                                    <span asp-validation-for="XuLy" class="text-danger small"></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Cập nhật</th>
+                                <td>
+                                    <input asp-for="CapNhat" class="form-control" />
+                                    <span asp-validation-for="CapNhat" class="text-danger small"></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Nội dung</th>
+                                <td>
+                                    <textarea asp-for="NoiDung" class="form-control" rows="4"></textarea>
+                                    <span asp-validation-for="NoiDung" class="text-danger small"></span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-save">💾 Lưu</button>
+                        <a asp-area="Admin" asp-controller="BoSungTaiLieu" asp-action="Index"
+                           class="btn-cancel no-underline">✖ Hủy</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

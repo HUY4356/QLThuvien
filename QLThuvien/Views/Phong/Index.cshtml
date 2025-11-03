@@ -1,0 +1,135 @@
+﻿@model QLThuvien.ViewModels.PhongDatPhongViewModel
+@{
+    ViewData["Title"] = "Đặt phòng";
+    string homNay = DateTime.Now.ToString("yyyy-MM-dd");
+}
+
+<div class="datphong-page">
+    <h2 class="page-title">Danh sách phòng</h2>
+
+    @* Thông báo *@
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert-message error">
+            <span class="alert-icon"><i class="fas fa-times-circle"></i></span>
+            <span class="alert-text"><strong>Lỗi!</strong> @TempData["Error"]</span>
+            <button type="button" class="alert-close" onclick="this.parentElement.style.display='none'">&times;</button>
+        </div>
+    }
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert-message success">
+            <span class="alert-icon"><i class="fas fa-check-circle"></i></span>
+            <span class="alert-text"><strong>Thành công!</strong> @TempData["Success"]</span>
+            <button type="button" class="alert-close" onclick="this.parentElement.style.display='none'">&times;</button>
+        </div>
+    }
+
+    <div class="room-grid">
+        @foreach (var phong in Model.DanhSachPhong)
+        {
+            DateTime now = DateTime.Now;
+            bool isCurrentlyBooked = false;
+            List<DatPhong>? lichDaDat = null; // Khai báo ở đây để dùng lại
+            if (Model.LichDatPhong.TryGetValue(phong.Id, out lichDaDat))
+            {
+                isCurrentlyBooked = lichDaDat.Any(lich => now >= lich.GioBatDau && now < lich.GioKetThuc);
+            }
+
+            <div class="room-card">
+                <div class="card-header">
+                    <h3 class="card-title">@phong.TenPhong</h3>
+                    @if (isCurrentlyBooked)
+                    {
+                        <span class="badge-status booked">Đã đặt</span>
+                    }
+                    else
+                    {
+                        <span class="badge-status available">Trống</span>
+                    }
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Sức chứa: @phong.SucChua người</p>
+                </div>
+                <div class="card-footer">
+                    <button type="button" class="btn-action btn-book" onclick="openModal('datPhongModal_@phong.Id')">
+                        <i class="fas fa-calendar-plus"></i> Đặt phòng
+                    </button>
+                    <button type="button" class="btn-action btn-view-schedule" onclick="openModal('xemLichModal_@phong.Id')">
+                        <i class="fas fa-calendar-alt"></i> Xem lịch
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal Đặt Phòng -->
+            <div id="datPhongModal_@phong.Id" class="modal-overlay" onclick="closeModalWithOverlay(event, 'datPhongModal_@phong.Id')">
+                <div class="modal-content">
+                    <form asp-controller="Phong" asp-action="DatPhong" method="post" class="modal-form">
+                        <div class="modal-header">
+                            <h4 class="modal-title">Đặt @phong.TenPhong</h4>
+                            <button type="button" class="modal-close-btn" onclick="closeModal('datPhongModal_@phong.Id')">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <p>Sức chứa: @phong.SucChua người</p>
+                            <input type="hidden" name="phongId" value="@phong.Id" />
+
+                            <div class="form-group">
+                                <label for="ngay_@phong.Id" class="form-label">Ngày đặt</label>
+                                <input type="date" id="ngay_@phong.Id" name="ngay" class="form-input" value="@homNay" min="@homNay" required />
+                            </div>
+                            <div class="time-inputs">
+                                <div class="form-group">
+                                    <label for="gioBatDau_@phong.Id" class="form-label">Giờ bắt đầu</label>
+                                    <input type="time" id="gioBatDau_@phong.Id" name="gioBatDau" class="form-input time-start" min="07:00" max="21:00" step="1800" required data-target-end="#gioKetThuc_@phong.Id" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="gioKetThuc_@phong.Id" class="form-label">Giờ kết thúc</label>
+                                    <input type="time" id="gioKetThuc_@phong.Id" name="gioKetThuc" class="form-input time-end" min="07:00" max="21:00" step="1800" required />
+                                </div>
+                            </div>
+                            <p class="form-hint">Giờ hoạt động: 07:00 - 21:00.</p>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn-action btn-cancel" onclick="closeModal('datPhongModal_@phong.Id')">Hủy</button>
+                            <button type="submit" class="btn-action btn-confirm">Xác nhận đặt</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Modal Xem Lịch -->
+            <div id="xemLichModal_@phong.Id" class="modal-overlay" onclick="closeModalWithOverlay(event, 'xemLichModal_@phong.Id')">
+                <div class="modal-content modal-schedule">
+                    <div class="modal-header">
+                        <h4 class="modal-title">Lịch đặt: @phong.TenPhong</h4>
+                        <button type="button" class="modal-close-btn" onclick="closeModal('xemLichModal_@phong.Id')">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        @if (lichDaDat != null && lichDaDat.Any())
+                        {
+                            <ul class="schedule-list">
+                                @foreach (var lich in lichDaDat.OrderBy(l => l.GioBatDau))
+                                {
+                                    <li class="schedule-item">
+                                        <span class="schedule-date">@lich.GioBatDau.ToString("dd/MM/yyyy")</span>:
+                                        <span class="schedule-time">@lich.GioBatDau.ToString("HH:mm") - @lich.GioKetThuc.ToString("HH:mm")</span>
+                                        <span class="badge-status booked small">Đã đặt</span>
+                                    </li>
+                                }
+                            </ul>
+                        }
+                        else
+                        {
+                            <p class="no-schedule">Chưa có lịch đặt nào.</p>
+                        }
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn-action btn-cancel" onclick="closeModal('xemLichModal_@phong.Id')">Đóng</button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+

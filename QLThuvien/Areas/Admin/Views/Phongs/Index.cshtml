@@ -1,0 +1,116 @@
+﻿@model QLThuvien.ViewModels.PhongViewModel
+@using QLThuvien.Models
+
+@{
+    ViewData["Title"] = "Danh sách phòng";
+
+    string StatusClass(RoomStatus s) => s switch
+    {
+        // map về .status trong main.css
+        RoomStatus.Trong => "status empty",   // xanh
+        RoomStatus.DangSuDung => "status using",   // vàng
+        RoomStatus.BaoTri => "status booked",  // tím
+        _ => "status"
+    };
+
+    string StatusText(RoomStatus s) => s switch
+    {
+        RoomStatus.Trong => "Còn trống",
+        RoomStatus.DangSuDung => "Đang sử dụng",
+        RoomStatus.BaoTri => "Bảo trì",
+        _ => s.ToString()
+    };
+}
+
+@* Nếu main.css chưa được load qua _Layout, có thể bật:
+<link rel="stylesheet" href="~/admincss/main.css" asp-append-version="true" /> *@
+
+<main class="container">
+    <h2>@ViewData["Title"]</h2>
+
+    <!-- Thanh tìm kiếm + nút thêm -->
+    <div class="actions">
+        <input id="roomSearch" type="text" placeholder="🔍 Tìm theo tên, loại, trạng thái...">
+        <a asp-area="Admin" asp-controller="Phongs" asp-action="Create"
+           class="btn-add no-underline">➕ Thêm phòng mới</a>
+    </div>
+
+    @if (Model?.DanhSachPhong == null || !Model.DanhSachPhong.Any())
+    {
+        <div class="form">
+            <h3 style="margin:0;">Chưa có phòng nào.</h3>
+        </div>
+    }
+    else
+    {
+        <div class="table">
+            <table id="roomTable" class="table-list">
+                <thead>
+                    <tr>
+                        <th>Tên phòng</th>
+                        <th>Loại</th>
+                        <th>Sức chứa</th>
+                        <th>Diện tích (m²)</th>
+                        <th>Trạng thái</th>
+                        <th>Lượt đặt</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var phong in Model.DanhSachPhong)
+                    {
+                        var soLuot = (Model.LichDatPhong != null
+                        && Model.LichDatPhong.TryGetValue(phong.Id, out var ds))
+                        ? ds.Count : 0;
+
+                        <tr data-name="@phong.TenPhong"
+                            data-type="@phong.LoaiPhong"
+                            data-status="@StatusText(phong.TrangThai)">
+                            <td>@phong.TenPhong</td>
+                            <td>@phong.LoaiPhong</td>
+                            <td>@phong.SucChua</td>
+                            <td>@string.Format("{0:0.#}", phong.DienTich)</td>
+                            <td><span class="@StatusClass(phong.TrangThai)">@StatusText(phong.TrangThai)</span></td>
+                            <td>@soLuot</td>
+                            <td>
+                                <div style="display:flex; gap:.4rem; justify-content:center; flex-wrap:wrap;">
+                                    <a asp-area="Admin" asp-controller="Phongs" asp-action="Edit" asp-route-id="@phong.Id"
+                                       class="btn-save no-underline" style="padding:.35rem .7rem;">Sửa</a>
+
+                                    <form asp-area="Admin" asp-controller="Phongs" asp-action="Delete" asp-route-id="@phong.Id"
+                                          method="post" class="inline" style="display:inline;">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn-cancel" style="padding:.35rem .7rem;"
+                                                onclick="return confirm('Xóa phòng này?');">
+                                            Xóa
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</main>
+
+@section Scripts {
+    <script>
+        // Tìm kiếm nhanh theo từ khóa
+        (function () {
+            const input = document.getElementById('roomSearch');
+            const table = document.getElementById('roomTable');
+            if (!input || !table) return;
+
+            input.addEventListener('input', function () {
+                const kw = this.value.toLowerCase().trim();
+                const rows = table.tBodies[0]?.rows || [];
+                for (let i = 0; i < rows.length; i++) {
+                    const txt = rows[i].innerText.toLowerCase();
+                    rows[i].style.display = txt.includes(kw) ? '' : 'none';
+                }
+            });
+        })();
+    </script>
+}

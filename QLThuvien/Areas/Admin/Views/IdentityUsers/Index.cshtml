@@ -1,0 +1,98 @@
+﻿@model IEnumerable<QLThuvien.Areas.Admin.Controllers.IdentityUsersController.IdentityUserListItemVM>
+@{
+    ViewData["Title"] = "Quản lý tài khoản";
+    var total = Model?.Count() ?? 0;
+
+    // tạm gán trạng thái hiển thị (có thể thay bằng logic Lockout/EmailConfirmed nếu bạn muốn)
+    Func<string> statusText = () => "Hoạt động";
+    Func<string> statusClass = () => "active"; // CSS: .status.active { ... }
+}
+
+<main class="app-content">
+    <div class="container">
+        <h2>Quản Lí Người Dùng</h2>
+
+        <!-- Thông báo -->
+        @if (TempData["Message"] is string ok && !string.IsNullOrWhiteSpace(ok))
+        {
+            <div class="alert alert-success">@ok</div>
+        }
+        @if (TempData["Error"] is string er && !string.IsNullOrWhiteSpace(er))
+        {
+            <div class="alert alert-danger">@er</div>
+        }
+
+        <!-- Thanh tìm kiếm + nút thêm -->
+        <div class="actions" style="display:flex; gap:.75rem; align-items:center; margin-bottom:1rem;">
+            <input type="text" id="searchUser" placeholder="🔍 Tìm kiếm người dùng..."
+                   style="flex:1; max-width:420px; padding:.55rem .7rem; border:1px solid #e6e8e7; border-radius:8px;">
+            <a asp-area="Admin" asp-controller="IdentityUsers" asp-action="Create"
+               class="btn btn-primary no-underline">+ Tạo tài khoản</a>
+            <span class="text-muted" style="margin-left:auto;">Tổng: <strong>@total</strong> tài khoản</span>
+        </div>
+
+        <!-- Bảng danh sách người dùng -->
+        <div class="table card card--flat">
+            <h3>👥 Danh Sách Người Dùng</h3>
+            <table id="userTable" class="table-list table table-striped table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th>Email</th>
+                        <th>Họ tên</th>
+                        <th>Số Điện Thoại</th>
+                        <th>Vai trò</th>
+                        @* <th>Trạng Thái</th> *@
+                        <th class="ta-center">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var u in Model)
+                    {
+                        <tr>
+                            <td>@u.Email</td>
+                            <td>@u.Name</td>
+                            <td>@u.PhoneNumber</td>
+                            <td>@string.Join(", ", u.Roles)</td>
+                            @* <td><span class="status @statusClass()">@statusText()</span></td> *@
+                            <td class="ta-center">
+                                <div style="display:flex; gap:.35rem; justify-content:center; flex-wrap:wrap;">
+                                    <a class="btn btn-sm btn-outline-secondary no-underline"
+                                       asp-area="Admin" asp-controller="IdentityUsers" asp-action="Edit" asp-route-id="@u.Id">Sửa</a>
+
+                                    <a class="btn btn-sm btn-outline-warning no-underline"
+                                       asp-area="Admin" asp-controller="IdentityUsers" asp-action="ResetPassword" asp-route-id="@u.Id">Đặt lại MK</a>
+
+                                    <form asp-area="Admin" asp-controller="IdentityUsers" asp-action="Delete" asp-route-id="@u.Id"
+                                          method="post" class="inline" onsubmit="return confirm('Xóa tài khoản @u.Email?');">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="button button-danger btn btn-danger btn-sm">Xóa</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+@section Scripts {
+    <script>
+        // Lọc nhanh theo ô tìm kiếm
+        (function () {
+            const input = document.getElementById('searchUser');
+            const table = document.getElementById('userTable');
+            if (!input || !table) return;
+
+            input.addEventListener('input', function () {
+                const kw = this.value.toLowerCase().trim();
+                const rows = table.tBodies[0].rows;
+                for (let i = 0; i < rows.length; i++) {
+                    const txt = rows[i].innerText.toLowerCase();
+                    rows[i].style.display = txt.includes(kw) ? '' : 'none';
+                }
+            });
+        })();
+    </script>
+}

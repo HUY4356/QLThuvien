@@ -1,0 +1,81 @@
+﻿@model QLThuvien.Models.CategoryListVm
+@{
+    ViewData["Title"] = "Sách bán chạy";
+    string Img(string? url) => string.IsNullOrWhiteSpace(url) ? Url.Content("~/img/placeholder-3x4.png") : url;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/main.css" asp-append-version="true" />
+}
+
+<div class="category_container">
+    @* <h1 class="category_title">Sách bán chạy</h1> *@
+
+    <!-- Bộ lọc (KHÔNG viết C# trong attribute của option; dùng asp-items) -->
+    @* <form method="get" asp-action="Index" asp-controller="Category" class="actions" style="margin-bottom:1rem;">
+        <select name="nhomId" class="form-control" asp-items="ViewBag.NhomSelect">
+            <option value="">-- Tất cả nhóm --</option>
+        </select>
+
+        <input type="text" name="q" value="@Model.Q" placeholder="Tìm mã / tên / tác giả..." />
+        <button type="submit" class="btn-add">Lọc</button>
+    </form> *@
+
+    <!-- Lưới sản phẩm -->
+    <div class="product_grid">
+        @if (!Model.Items.Any())
+        {
+            @for (int i = 0; i < 6; i++)
+            {
+                <a class="product_card no-underline" href="#">
+                    <div class="card_image"><img src="~/img/placeholder-3x4.png" alt="Chưa có dữ liệu" /></div>
+                    <h3 class="card_title">Đang cập nhật...</h3>
+                </a>
+            }
+        }
+        else
+        {
+            @foreach (var s in Model.Items)
+            {
+                <a class="product_card no-underline"
+                    asp-controller="Sach" asp-action="Detail" asp-route-id="@s.Id">
+                    <div class="card_image">
+                        <img src="@Img(s.AnhBiaUrl)" alt="@s.TenSach" />
+                    </div>
+                    <h3 class="category_title" title="@s.TenSach">@s.TenSach</h3>
+                </a>
+
+                @* <div class="featured_card" title="@s.TenSach">
+                    <a asp-controller="Sach" asp-action="Detail" asp-route-id="@s.Id">
+                        <img src="@(string.IsNullOrWhiteSpace(s.AnhBiaUrl) ? Url.Content("~/img/placeholder-3x4.jpg") : s.AnhBiaUrl)"
+                             alt="@s.TenSach" />
+                    </a>
+                </div> *@
+            }
+        }
+    </div>
+
+    <!-- Phân trang -->
+    @if (Model.TotalPages > 1)
+    {
+        <div class="pagination">
+            @{
+                var prevDisabled = Model.Page <= 1 ? "disabled" : "";
+                var nextDisabled = Model.Page >= Model.TotalPages ? "disabled" : "";
+            }
+
+            <a class="page_link @prevDisabled"
+               asp-action="category" asp-route-nhomId="@Model.NhomId" asp-route-q="@Model.Q" asp-route-page="@(Model.Page - 1)">Trước</a>
+
+            @for (int p = 1; p <= Model.TotalPages; p++)
+            {
+                var active = p == Model.Page ? "active" : "";
+                <a class="page_link @active"
+                   asp-action="category" asp-route-nhomId="@Model.NhomId" asp-route-q="@Model.Q" asp-route-page="@p">@p</a>
+            }
+
+            <a class="page_link @nextDisabled"
+               asp-action="category" asp-route-nhomId="@Model.NhomId" asp-route-q="@Model.Q" asp-route-page="@(Model.Page + 1)">Sau</a>
+        </div>
+    }
+</div>

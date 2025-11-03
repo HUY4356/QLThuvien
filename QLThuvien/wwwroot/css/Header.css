@@ -1,0 +1,526 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display&family=Roboto&display=swap');
+
+/* ===== Reset ===== */
+* {
+    margin: 0;
+    padding: 0;
+    /* box-sizing: border-box; */
+}
+
+body {
+    font-family: "Roboto", sans-serif;
+    background-color: #f9f8f6;
+}
+
+/* ===== HEADER ===== */
+.header {
+    width: 100%;
+    background-color: #D1BB9E;
+    padding: 10px 20px;
+    height: 5rem;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 10px 5px rgba(0,0,0,0.3);
+    font-family: "Epunda Slab", serif;
+    font-size: 25px;
+    font-weight: 500;
+    position: sticky;
+    top: 0;
+/*    left: 0;*/
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.header-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* ===== MENU ===== */
+.header-menu {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+    margin: 0;
+    align-items: center;
+    background-color: #D1BB9E;
+}
+
+    .header-menu li a {
+        font-weight: 600;
+        font-size: 1.5rem;
+        padding: 5px;
+        cursor: pointer;
+        font-family: 'Playfair Display', serif;
+        color: #456882;
+        transition: color 0.25s ease, transform 0.2s ease;
+        text-decoration: none;
+    }
+
+        .header-menu li a:hover,
+        .header-menu li a:focus {
+            color: #7e6e59;
+            transform: translateY(-2px);
+            outline: none;
+        }
+
+/* ===== Search Bar ===== */
+.header-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+    .header-search input[type="text"] {
+        border: 1px solid #1B3C53;
+        border-radius: 20px;
+        padding: 7px 35px 7px 15px;
+        background-color: #D1BB9E;
+        font-size: 0.9rem;
+        outline: none;
+        width: 155px;
+        transition: width 0.3s ease, background-color 0.3s ease;
+    }
+
+        .header-search input[type="text"]:focus {
+            width: 270px;
+            background-color: #1B3C53;
+            color: #fff;
+        }
+
+    .header-search button {
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        font-size: 1.1rem;
+        font-family: 'Roboto', sans-serif;
+        color: #1B3C53;
+    }
+
+/* ===== CATEGORY MENU ===== */
+.category-btn {
+    position: relative;
+}
+
+/* Hộp menu tổng */
+.category-menu {
+    display: none;
+    position: fixed;
+    top: 3.8rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80vw;
+    padding-top: 1rem;
+    background-color: #D1BB9E;
+    box-shadow: 5px 5px 10px rgba(0,0,0,0.3);
+    border-radius: 0 0 12px 12px;
+    z-index: 2000;
+    flex-direction: row;
+    justify-content: flex-start;
+    overflow: hidden;
+    animation: fadeDown 0.3s ease;
+    transition: all 0.3s ease;
+}
+
+/* Hiệu ứng trượt xuống */
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+/* Khi hover Category thì hiển thị */
+.category-btn:hover .category-menu {
+    display: flex;
+}
+
+/* ===== Cột trái ===== */
+.category-left {
+    width: 250px;
+    background-color: #c4a984;
+    border-right: 2px solid rgba(0, 0, 0, 0.2);
+    border-radius: 0 0 12px 12px;
+    padding: 10px 0;
+    font-family: 'Roboto', sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+    .category-left ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .category-left li {
+        padding: 12px 20px;
+        font-size: 1.1rem;
+        font-weight: 500;
+        color: #1B3C53;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.25s ease;
+        border-left: 5px solid transparent;
+    }
+
+        .category-left li i {
+            font-size: 1rem;
+            opacity: 0.7;
+        }
+
+        .category-left li:hover {
+            background-color: #B19470;
+            color: #fff;
+            border-left: 5px solid #1B3C53;
+        }
+
+        .category-left li.active {
+            background-color: #A47E3B;
+            color: #fff;
+            border-left: 5px solid #1B3C53;
+            font-weight: 600;
+        }
+
+/* ===== Cột phải ===== */
+.category-right {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 10px 20px;
+    overflow-y: auto;
+    transition: opacity 0.3s ease;
+}
+
+/* Subcategory hiển thị / ẩn */
+.subcategory {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+    .subcategory.active {
+        display: block;
+        opacity: 1;
+    }
+
+    .subcategory h3 {
+        font-size: 1.3rem;
+        height: 60px;
+        margin-left: 0px;
+        font-family: 'Playfair Display', serif;
+        color: #456882;
+        margin-bottom: 10px;
+    }
+
+        .subcategory h3:hover {
+            color: #1B3C53;
+        }
+
+    .subcategory .columns {
+        display: grid;
+    }
+
+        .subcategory .columns ul {
+            list-style: none;
+        }
+
+            .subcategory .columns ul li {
+                margin: 5px 0;
+                font-size: 1rem;
+                font-weight: 400;
+                cursor: pointer;
+                transition: color 0.2s;
+                font-family: 'Roboto', sans-serif;
+            }
+
+                .subcategory .columns ul li:hover {
+                    color: #2276b6;
+                }
+
+                .subcategory .columns ul li a {
+                    text-decoration: none;
+                    color: #1976d2;
+                    font-size: 0.95rem;
+                }
+
+                    .subcategory .columns ul li a:hover {
+                        text-decoration: underline;
+                    }
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .header-nav {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .header-menu {
+        flex-wrap: wrap;
+    }
+
+    .category-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100vw;
+        transform: none;
+        flex-direction: column;
+        height: auto;
+        border-radius: 0;
+    }
+
+    .category-left {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+        border-right: none;
+        border-bottom: 2px solid rgba(0, 0, 0, 0.2);
+    }
+
+    .category-right {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .category-left li {
+        white-space: nowrap;
+    }
+
+    .header-search input[type="text"] {
+        display: none;
+    }
+}
+
+
+
+/* ===== Reset danh sách trong header ===== */
+.header-nav .header-menu,
+.header-nav .header-menu li,
+.header-nav .header-menu .dropdown {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Menu phải/trái nằm ngang */
+.header-nav .header-menu {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+/* ===== Dropdown tài khoản ===== */
+.header-nav .account {
+    position: relative;
+}
+
+    .header-nav .account > a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+    }
+
+    /* Hộp dropdown */
+    .header-nav .account .dropdown {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 10px);
+        min-width: 240px;
+        background: #ffffff;
+        border: 1px solid rgba(0,0,0,.08);
+        border-radius: 10px;
+        box-shadow: 0 10px 24px rgba(0,0,0,.12);
+        display: none;
+        z-index: 1000;
+        overflow: hidden;
+    }
+
+    /* Hiển thị khi hover */
+    .header-nav .account:hover .dropdown {
+        display: block;
+    }
+
+    /* Mục trong dropdown */
+    .header-nav .account .dropdown li {
+        display: block;
+    }
+
+    /* Link trong dropdown */
+    .header-nav .account .dropdown a,
+    .header-nav .account .dropdown .linklike {
+        display: block;
+        width: 100%;
+        padding: 10px 14px;
+        text-decoration: none;
+        color: #1B3C53; /* màu chữ như header */
+        font-size: 15px;
+        line-height: 1.3;
+        background: transparent;
+        border: 0;
+        text-align: left;
+        cursor: pointer;
+        font-family: inherit;
+    }
+
+    /* Dòng chào */
+    .header-nav .account .dropdown .muted {
+        padding: 12px 14px 8px;
+        color: #6b7280;
+        font-size: 13px;
+        pointer-events: none;
+    }
+
+    /* Hover/active */
+    .header-nav .account .dropdown a:hover,
+    .header-nav .account .dropdown .linklike:hover {
+        background: #F3EFE9;
+        color: #0f2a3a;
+    }
+
+    /* Ngăn dấu chấm tròn của một số reset global */
+    .header-nav .account .dropdown li::marker {
+        content: "";
+    }
+
+    /* Tùy chọn: mũi tên nhỏ chỉ dropdown */
+    .header-nav .account .dropdown::before {
+        content: "";
+        position: absolute;
+        right: 18px;
+        top: -8px;
+        width: 12px;
+        height: 12px;
+        background: #ffffff;
+        border-left: 1px solid rgba(0,0,0,.08);
+        border-top: 1px solid rgba(0,0,0,.08);
+        transform: rotate(45deg);
+    }
+
+/* .header-nav .account .dropdown { background:#D6C1A6; } */
+
+.header-login {
+    position: relative;
+}
+
+.header-login__btn {
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    padding: .35rem .5rem;
+}
+
+.header-login__dropdown {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    width: 260px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+    padding: 0.5rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    pointer-events: none;
+    transition: opacity 0.25s ease-out, transform 0.25s ease-out, visibility 0.25s ease-out;
+    z-index: 9999;
+}
+
+.header-login:hover .header-login__dropdown,
+.header-login.open .header-login__dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+    transition: opacity 0.15s ease-in, transform 0.15s ease-in, visibility 0.15s ease-in;
+}
+
+.header-login__hello {
+    padding: .25rem .5rem;
+    color: #6b7280;
+    font-size: .9rem;
+}
+
+.dropdown-item {
+    display: block;
+    padding: .5rem .6rem;
+    border-radius: 8px;
+    color: #111827;
+    text-decoration: none;
+}
+
+    .dropdown-item:hover {
+        background: #f3f4f6;
+    }
+
+.text-danger {
+    color: #dc2626;
+}
+
+
+/* 1) Đừng cho icon account nhảy lên 2px */
+.header-nav .account > a:hover,
+.header-nav .account > a:focus {
+    transform: none;
+}
+
+/* 2) Xóa khoảng hở giữa nút và dropdown */
+.header-nav .account .dropdown {
+    top: 100% !important;
+    z-index: 3000;
+    pointer-events: auto;
+}
+
+/* 3) Tạo “cầu nối” vô hình để trượt chuột qua không rơi khỏi vùng hover */
+.header-nav .account::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 12px;
+    background: transparent;
+}
+
+/* 4) Giữ mở khi dùng bàn phím / tab */
+.header-nav .account:hover .dropdown,
+.header-nav .account:focus-within .dropdown {
+    display: block;
+}
+
+/* 5) Tăng dễ bấm/hover cho icon */
+.header-nav .account > a {
+    padding: 6px 8px;
+}
+
+.header-nav .account .dropdown::before {
+    top: -6px;
+}
+
+/* Mobile an toàn: mép phải, không tràn */
+@media (max-width: 768px) {
+    .header-nav .account .dropdown {
+        right: 0;
+        left: auto;
+    }
+}

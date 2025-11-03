@@ -1,0 +1,98 @@
+﻿@model QLThuvien.Models.DanhMucSachCreateVm
+@{
+    ViewData["Title"] = "Thêm đầu sách";
+}
+
+<div class="container" style="padding:2rem;">
+    <h2>Thêm đầu sách</h2>
+
+    <form asp-area="Admin"
+          asp-controller="DanhMucSaches"
+          asp-action="Create"
+          method="post"
+          enctype="multipart/form-data"
+          class="form">
+
+        @Html.AntiForgeryToken()
+
+        @* Hiển thị lỗi tổng (giữ false để hiện cả lỗi theo field) *@
+        @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+
+        <div class="form-content">
+            <!-- Nhóm sách -->
+            <div class="form-group">
+                <label asp-for="NhomSachId"></label>
+                <select asp-for="NhomSachId"
+                        asp-items="@((IEnumerable<SelectListItem>)ViewBag.NhomSachId)">
+                    <option value="">-- Chọn nhóm --</option>
+                </select>
+                <span asp-validation-for="NhomSachId" class="text-danger"></span>
+            </div>
+
+            <!-- Mã sách -->
+            <div class="form-group">
+                <label asp-for="MaSach"></label>
+                <input asp-for="MaSach" />
+                <span asp-validation-for="MaSach" class="text-danger"></span>
+            </div>
+
+            <!-- Tên sách -->
+            <div class="form-group">
+                <label asp-for="TenSach"></label>
+                <input asp-for="TenSach" />
+                <span asp-validation-for="TenSach" class="text-danger"></span>
+            </div>
+
+            <!-- Tác giả -->
+            <div class="form-group">
+                <label asp-for="TacGia"></label>
+                <input asp-for="TacGia" />
+                <span asp-validation-for="TacGia" class="text-danger"></span>
+            </div>
+
+            <!-- Đơn giá -->
+            <div class="form-group">
+                <label asp-for="DonGia"></label>
+                <input asp-for="DonGia" type="number" step="0.01" min="0" />
+                <span asp-validation-for="DonGia" class="text-danger"></span>
+            </div>
+
+            <!-- Số lượng tồn -->
+            <div class="form-group">
+                <label asp-for="Slton"></label>
+                <input asp-for="Slton" type="number" min="0" />
+                <span asp-validation-for="Slton" class="text-danger"></span>
+            </div>
+
+            <!-- Vị trí kệ -->
+            <div class="form-group">
+                <label asp-for="ViTriKe"></label>
+                <input asp-for="ViTriKe" />
+                <span asp-validation-for="ViTriKe" class="text-danger"></span>
+            </div>
+
+            <!-- Mô tả -->
+            <div class="form-group" style="flex:1 1 100%;">
+                <label asp-for="Mota"></label>
+                <textarea asp-for="Mota" rows="3"></textarea>
+                <span asp-validation-for="Mota" class="text-danger"></span>
+            </div>
+
+            <!-- Ảnh bìa -->
+            <div class="form-group">
+                <label asp-for="AnhBiaFile"></label>
+                <input asp-for="AnhBiaFile" type="file" accept="image/*" />
+                <span asp-validation-for="AnhBiaFile" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-save">Lưu</button>
+            <a asp-area="Admin" asp-controller="DanhMucSaches" asp-action="Index" class="btn-cancel no-underline">Quay lại</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

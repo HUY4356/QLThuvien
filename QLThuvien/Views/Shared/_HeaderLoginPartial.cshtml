@@ -1,0 +1,32 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using System.Security.Claims
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+@if (SignInManager.IsSignedIn(User))
+{
+    var fullName = User.FindFirst("full_name")?.Value;
+    var displayName = string.IsNullOrWhiteSpace(fullName) ? User.Identity?.Name : fullName;
+    var isAdmin = User.IsInRole("Admin") || User.IsInRole("ThuThu");
+
+    // Link đích cho icon tài khoản
+    var dest = isAdmin
+        ? Url.Action("Index", "IdentityUsers", new { area = "Admin" })
+        : Url.Action("Index", "Account");
+
+    <li class="account">
+        <a href="@dest" title="Tài khoản" class="account-link">
+            <i class="fa-solid fa-user"></i>
+            <span class="sr-only">Tài khoản (@displayName)</span>
+        </a>
+    </li>
+}
+else
+{
+    <li class="account">
+        <a asp-area="Identity" asp-page="/Account/Login" title="Đăng nhập" class="account-link">
+            <i class="fa-solid fa-user"></i>
+            <span class="sr-only">Đăng nhập</span>
+        </a>
+    </li>
+}

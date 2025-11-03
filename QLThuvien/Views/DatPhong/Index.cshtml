@@ -1,0 +1,88 @@
+﻿@model QLThuvien.ViewModels.DatPhongIndexViewModel
+@{
+    ViewData["Title"] = "Danh sách đặt phòng";
+}
+
+<h2>Danh sách đặt phòng (Trang Quản lý)</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<!-- Form đặt phòng mới -->
+<div class="card mb-4">
+    <div class="card-header">
+        <h4>Đặt phòng mới (Admin)</h4>
+    </div>
+    <div class="card-body">
+        <form asp-action="Create" method="post">
+            <div class="row">
+                <div class="col-md-3">
+                    <label>Phòng (ID)</label>
+                    <input type="number" name="phongId" class="form-control" required />
+                </div>
+                <div class="col-md-3">
+                    <label>Ngày</label>
+                    <input type="date" name="ngay" class="form-control" required />
+                </div>
+                <div class="col-md-3">
+                    <label>Giờ bắt đầu</label>
+                    <input type="time" name="gioBatDau" class="form-control" min="07:00" max="21:00" required />
+                </div>
+                <div class="col-md-3">
+                    <label>Giờ kết thúc</label>
+                    <input type="time" name="gioKetThuc" class="form-control" min="07:00" max="21:00" required />
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary mt-3">Tạo lịch đặt</button>
+        </form>
+    </div>
+</div>
+
+<!-- Danh sách các lịch đặt -->
+<div class="card">
+    <div class="card-header">
+        <h4>Lịch sử đặt phòng</h4>
+    </div>
+    <div class="card-body">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Người đặt</th>
+                    <th>Phòng</th>
+                    <th>Ngày</th>
+                    <th>Giờ bắt đầu</th>
+                    <th>Giờ kết thúc</th>
+                    <th>Trạng thái</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Bookings != null && Model.Bookings.Any())
+                {
+                    @foreach (var item in Model.Bookings)
+                    {
+                        <tr>
+                            <td>@(item.User?.Fullname ?? "N/A")</td>
+                            <td>@(item.Phong?.TenPhong ?? "N/A")</td>
+                            <td>@item.NgayDat.ToShortDateString()</td>
+                            <td>@item.GioBatDau.ToString(@"hh\:mm")</td>
+                            <td>@item.GioKetThuc.ToString(@"hh\:mm")</td>
+                            <td>@item.TrangThai</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center"><i>Chưa có lịch đặt nào</i></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

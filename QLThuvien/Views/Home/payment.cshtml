@@ -1,0 +1,84 @@
+﻿
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh Toán Gói Premium</title>
+    <link rel="stylesheet" href="payment.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="payment_container">
+        <div class="payment_box">
+            <h1 class="payment_title">Thanh Toán Gói Cao Cấp</h1>
+            <p class="payment_intro">
+                Vui lòng chọn thời hạn và chuyển khoản qua QR Code để hoàn tất đăng ký gói **Premium**.
+            </p>
+
+            <div class="payment_content">
+                <div class="summary_card">
+                    <h2 class="summary_title">Tóm Tắt Đơn Hàng</h2>
+                    <div class="summary_item">
+                        <span>Gói đã chọn:</span>
+                        <strong id="selected_package">Gói Premium</strong>
+                    </div>
+                    <div class="summary_item">
+                        <span>Thời hạn:</span>
+                        <strong id="selected_duration">1 tháng</strong>
+                    </div>
+                    <div class="summary_item">
+                        <span>Giá Gốc / tháng:</span>
+                        <span id="base_price">129.000vnđ / tháng</span>
+                    </div>
+                    <div class="summary_item total">
+                        <span>Tổng Cộng:</span>
+                        <strong id="total_price">129.000vnđ</strong>
+                    </div>
+                </div>
+
+                <form class="payment_form">
+                    <div class="form_group">
+                        <label for="name">Họ và Tên</label>
+                        <input type="text" id="name" placeholder="Ví dụ: Nguyễn Văn A" required>
+                    </div>
+
+                    <div class="form_group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="email@example.com" required>
+                    </div>
+
+                    <div class="form_group">
+                        <label for="duration">Chọn Thời Hạn</label>
+                        <select id="duration" required>
+                            <option value="1">1 tháng</option>
+                            <option value="6">6 tháng (Giảm 10%)</option>
+                            <option value="12">12 tháng (Giảm 20%)</option>
+                        </select>
+                    </div>
+
+                    <div id="qr_details" class="qr_section">
+                        <div class="qr_code_placeholder">
+                            <img id="qr_image" src="img/qr50.jpg" alt="Mã QR Thanh toán">
+                        </div>
+
+                        <p class="qr_note">Lưu ý: Nội dung chuyển khoản là **[HỌ TÊN KHÔNG DẤU]** + **[GÓI]** (Ví dụ: NGUYENVANA PREMIUM).</p>
+                    </div>
+                    <button type="submit" class="submit_btn">
+                        XÁC NHẬN THANH TOÁN
+                    </button>
+                </form>
+            </div>
+
+            <p class="security_note">
+                <i class="fas fa-lock"></i> Giao dịch an toàn và bảo mật thông tin.
+            </p>
+        </div>
+    </div>
+
+    <script src="payment.js"></script>
+</body>
+</html>

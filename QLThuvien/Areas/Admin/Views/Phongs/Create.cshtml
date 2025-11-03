@@ -1,0 +1,51 @@
+﻿@model QLThuvien.Models.Phong
+@using QLThuvien.Models
+@{
+    ViewData["Title"] = "Thêm phòng mới";
+}
+
+<h2 class="mb-4">➕ Thêm phòng mới</h2>
+
+<form asp-action="Create" method="post" class="row g-3">
+    <div id="roomForm" class="form hidden">
+        <h3>Thêm / Cập nhật Phòng</h3>
+        <div class="form-group">
+            @* <label for="roomId">Mã Phòng:</label> *@
+            <label class="form-label">Tên phòng</label>
+            <input asp-for="TenPhong" id="roomId class="form-control" required />
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Loại phòng</label>
+            <select asp-for="LoaiPhong" class="form-select">
+                <option value="CaNhan">Cá nhân</option>
+                <option value="Nhom">Nhóm</option>
+                <option value="BanCuaSo">Bàn cửa sổ</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Sức chứa</label>
+            <input asp-for="SucChua" class="form-control" type="number" required />
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Diện tích (m²)</label>
+            <input asp-for="DienTich" class="form-control" type="number" step="0.1" required />
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Trạng thái</label>
+            <select asp-for="TrangThai" class="form-select">
+                <option value="Trong">Còn trống</option>
+                <option value="DuocThue">Đang thuê</option>
+                <option value="BaoTri">Bảo trì</option>
+            </select>
+        </div>
+
+        <div class="form-actions">
+            <button id="saveRoomBtn" class="btn-save">💾 Lưu</button>
+            <button id="cancelBtn" class="btn-cancel">✖ Hủy</button>
+        </div>
+    </div>
+</form>

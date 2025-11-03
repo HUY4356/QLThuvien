@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tài Khoản Hội Viên - Tàng Kinh Các</title>
+    <link rel="stylesheet" href="~/css/account.css" asp-append-version="true" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="premium_card basic account_container">
+        <h1 class="account_title">Thông Tin Tài Khoản</h1>
+
+        <div class="account_content">
+
+            <div class="account_card_wrapper">
+                <h2 class="section_title">Thẻ Hội Viên</h2>
+                <div class=" library_card">
+                    <div class="card_header">
+                        <div class="user_avatar">
+                            <img src="~/img/user.jpg" alt="Ảnh đại diện người dùng">
+                        </div>
+                        <h3 class="user_name">Nguyễn Văn A</h3>
+                        <p class="member_id">ID: LACHONG-00123</p>
+                    </div>
+                    <div class="card_details">
+                        <p><strong>Cấp độ:</strong> <span class="card_level_text">Premium</span></p>
+                        <p><strong>Ngày hết hạn:</strong> 31/12/2026</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="account_data_wrapper">
+
+                <div class="borrowed_books">
+                    <h2 class="section_title">Sách Đang Mượn (6/20)</h2>
+                    <ul class="data_list scrollable_list">
+                        <li class="data_item book_item">
+                            <span class="item_title">Đại Việt Sử Ký Toàn Thư</span>
+                        </li>
+                        <li class="data_item book_item">
+                            <span class="item_title">Thiên Chúa, Thần Thoại và Lịch Sử</span>
+                        </li>
+                        <li class="data_item book_item">
+                            <span class="item_title">Truyện Kiều (Bản Phục Chế)</span>
+                        </li>
+                        <li class="data_item book_item">
+                            <span class="item_title">Một Thoáng Ta Rực Rỡ Ở Thế Gian</span>
+                        </li>
+                        <li class="data_item book_item">
+                            <span class="item_title">Quốc Văn Giáo Khoa Thư (Tập 1)</span>
+                        </li>
+                        <li class="data_item book_item">
+                            <span class="item_title">Lược Sử Thời Gian</span>
+                        </li>
+                        <li class="data_item book_item">
+                            <span class="item_title">Gương Hiếu Học</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="reserved_rooms">
+                    <h2 class="section_title">Phòng Đang Đặt (1)</h2>
+                    <ul class="data_list">
+                        <li class="data_item room_item">
+                            <div class="room_info">
+                                <span class="item_title">Phòng Tĩnh Tâm (Tầng 3)</span>
+                                <span class="item_status status_normal">Thời gian: 09:00 - 11:00, 25/10/2025</span>
+                            </div>
+                            <button class="cancel_btn">Hủy</button>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </main>
+</body>
+</html>

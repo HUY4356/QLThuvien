@@ -1,0 +1,78 @@
+﻿@model IEnumerable<QLThuvien.Models.BoSungTaiLieu>
+@{
+    ViewData["Title"] = "Bổ sung tài liệu";
+    var total = Model?.Count() ?? 0;
+}
+
+<div class="container">
+    <!-- Tiêu đề trang -->
+    <h2>@ViewData["Title"]</h2>
+
+    <div class="form">
+        <!-- Thanh công cụ -->
+        <div class="form-content">
+            <div class="form-group">
+                <div class="form-content" style="margin-top: 1rem;">
+                    <div class="form-group">
+                        <span>Tổng: <strong>@total</strong> đề xuất</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a asp-action="Create" class="btn-add no-underline">+ Tạo đề xuất</a>
+            </div>
+        </div>
+
+        <div class="table">
+            @if (Model == null || !Model.Any())
+            {
+                <div class="alert alert-warn">Chưa có đề xuất nào.</div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table id="userTable" class="table-list">
+                        <thead>
+                            <tr>
+                                <th>Đề xuất</th>
+                                <th>Xử lý</th>
+                                <th>Cập nhật</th>
+                                <th>Nội dung</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.DeXuat</td>
+                                    <td>@item.XuLy</td>
+                                    <td>@item.CapNhat</td>
+                                    <td>@item.NoiDung</td>
+                                    <td>
+                                        <div class="form-actions">
+                                            <a asp-action="Edit" asp-route-id="@item.Id"
+                                               class="btn-save no-underline">Sửa</a>
+
+                                            @* <a asp-action="Details" asp-route-id="@item.Id"
+                                               class="btn-add no-underline">Chi tiết</a> *@
+
+                                            <form asp-action="Delete" asp-route-id="@item.Id" method="post"
+                                                  class="inline"
+                                                  onsubmit="return confirm('Xóa đề xuất này?');">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn-cancel">Xóa</button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+
+    </div>
+</div>

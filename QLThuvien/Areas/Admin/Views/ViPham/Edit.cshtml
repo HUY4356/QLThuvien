@@ -1,0 +1,67 @@
+﻿@model QLThuvien.Models.ViPhamUser
+@{
+    ViewData["Title"] = "Sửa Vi phạm";
+    // Layout = "_AdminLayout"; // Đã được set trong _ViewStart.cshtml
+
+    // Tính toán tiền phạt (Logic hiển thị)
+    const decimal PHAT_NOSHOW = 5000;
+    const decimal PHAT_TREHAN = 2000;
+    decimal tienPhatNoShow = (Model.CountNoShow ?? 0) * PHAT_NOSHOW;
+    decimal tienPhatTreHan = (Model.CountTreHan ?? 0) * PHAT_TREHAN;
+    decimal tongPhat = tienPhatNoShow + tienPhatTreHan;
+}
+
+
+<div class="container vipham-form-container">
+    <h2>Chỉnh sửa Vi phạm</h2>
+
+    <form asp-action="Edit" method="post" class="vipham-form">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <!-- Truyền ID của ViPhamUser và User (ẩn) -->
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="UserId" />
+
+        <!-- Thông tin User (chỉ hiển thị) -->
+        <div class="mb-3">
+            <label class="form-label fw-bold">Người dùng</label>
+            <input class="form-control" value="@(Model.User?.Fullname ?? "N/A") (@(Model.User?.Email ?? "N/A"))" readonly disabled />
+        </div>
+
+        <!-- Thông tin Tổng tiền phạt (chỉ hiển thị) -->
+        <div class="mb-3">
+            <label class="form-label">Tổng tiền phạt hiện tại</label>
+            <input class="form-control text-danger fw-bold" value="@tongPhat.ToString("N0") VND" readonly disabled />
+            <div class="form-text">
+                (Không đến: @tienPhatNoShow.ToString("N0") VND + Trễ hạn: @tienPhatTreHan.ToString("N0") VND)
+            </div>
+        </div>
+
+        <!-- Số lần No Show (để sửa) -->
+        <div class="mb-3">
+            <label asp-for="CountNoShow" class="form-label">Số lần không đến</label>
+            <input asp-for="CountNoShow" class="form-control" type="number" min="0" value="@(Model.CountNoShow ?? 0)" />
+            <span asp-validation-for="CountNoShow" class="text-danger"></span>
+        </div>
+
+        <!-- Số lần Trễ Hạn (để sửa) -->
+        <div class="mb-3">
+            <label asp-for="CountTreHan" class="form-label">Số lần trễ hạn</label>
+            <input asp-for="CountTreHan" class="form-control" type="number" min="0" value="@(Model.CountTreHan ?? 0)" />
+            <span asp-validation-for="CountTreHan" class="text-danger"></span>
+        </div>
+
+        <!-- Nút bấm -->
+        <div class="vipham-form-actions">
+            <button type="submit" class="btn btn-save">
+                <i class="fa fa-save"></i> Cập nhật
+            </button>
+            <a asp-action="Index" class="btn btn-cancel">
+                <i class="fa fa-times-circle"></i> Hủy
+            </a>
+        </div>
+    </form>
+</div>
+
+

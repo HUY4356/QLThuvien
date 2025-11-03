@@ -1,0 +1,273 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500;700&display=swap');
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #EAD8C0;
+    color: #EAD8C0;
+    line-height: 1.6;
+}
+
+.premium_container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    background: url("../img/Tàng\ thư\ các.jpg") center/cover no-repeat fixed;
+    position: relative;
+    z-index: 1;
+}
+
+.blur_box {
+    background: rgba(48, 48, 48, 0.22);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 2px 6px rgba(255, 255, 255, 0.25);
+    padding: 2rem 3rem;
+    text-align: center;
+    max-width: 80%;
+}
+
+.premium_title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: 1px;
+}
+
+.premium_intro {
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    max-width: 90%;
+    margin: 0 auto;
+    margin-bottom: 4rem;
+}
+
+.premium_cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+    width: 100%;
+}
+
+.premium_card {
+    /* Đã loại bỏ border-radius để có góc vuông */
+    padding: 2.5rem;
+    text-align: center;
+    /* Đặt màu chữ mặc định trong thẻ là ĐEN */
+    color: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    /* Đổ bóng thực tế */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    min-height: 450px;
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 6rem;
+}
+
+    .premium_card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.6);
+    }
+
+
+    .premium_card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        /* Đã loại bỏ border-radius để có góc vuông */
+        border: 3px solid transparent;
+        background: linear-gradient(white, white) padding-box, linear-gradient(to right, #ccc, #eee) border-box;
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        z-index: 1;
+    }
+
+    /* Hiệu ứng Ánh sáng Lướt qua */
+    .premium_card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -125%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient( 120deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0) 100% );
+        transform: skewX(-25deg);
+        transition: left 0.8s ease;
+        z-index: 3;
+        pointer-events: none;
+        opacity: 0.8;
+    }
+
+    .premium_card:hover::after {
+        left: 140%;
+        transition: left 0.8s ease;
+    }
+
+.card_title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.1rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    /* Màu tiêu đề mặc định là ĐEN */
+    color: #ffffff;
+    position: relative;
+    z-index: 2;
+}
+
+.card_price {
+    font-family: 'Roboto', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem; /* Tăng khoảng cách dưới giá tiền so với lợi ích */
+    color: #ffffff;
+    opacity: 0.8;
+    position: relative;
+    z-index: 2;
+}
+
+.card_benefits {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 0;
+    flex-grow: 1;
+    position: relative;
+    z-index: 2;
+    text-align: left;
+}
+
+    .card_benefits li {
+        font-family: 'Roboto', sans-serif;
+        font-size: 1.1rem;
+        margin-bottom: 0.8rem;
+        line-height: 1.4;
+        /* Màu chữ lợi ích là ĐEN hơi mờ */
+        color: rgba(255, 255, 255, 0.85);
+    }
+
+    .card_benefits strong {
+        font-weight: 700;
+        /* Màu nhấn là ĐEN */
+        color: #ffffff;
+    }
+
+.card_btn {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    /* Thay đổi nút bấm sang màu tối hoặc màu nền nhạt để hợp với chữ đen */
+    background: rgba(0, 0, 0, 0.1);
+    color: #bdbdbd;
+    text-decoration: none;
+    border-radius: 10px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    z-index: 2;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+    .card_btn:hover {
+        background: rgba(151, 151, 151, 0.2);
+        color: #EAD8C0;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+    }
+
+/* ============================
+    Màu sắc và nền kim loại cho từng gói
+============================ */
+
+/* Gói Cơ Bản (Đồng - Bronze) */
+.premium_card.basic {
+    background: radial-gradient(ellipse farthest-corner at right bottom, #D2A679 0%, #B8860B 8%, #8B4513 30%, #703C11 40%, transparent 80%), radial-gradient(ellipse farthest-corner at left top, #FFE4B5 0%, #F5DEB3 8%, #CD853F 25%, #6E4A2F 62.5%, #6E4A2F 100%);
+}
+
+    .premium_card.basic::before {
+        background: linear-gradient(white, white) padding-box, linear-gradient(135deg, #CD853F, #8B4513) border-box;
+    }
+
+    .premium_card.basic .card_title {
+        color: #ffffff;
+    }
+
+
+/* Gói Bạc (Silver) */
+.premium_card.advanced {
+    background: radial-gradient(ellipse farthest-corner at right bottom, #E6E8FA 0%, #C0C0C0 8%, #A9A9A9 30%, #778899 40%, transparent 80%), radial-gradient(ellipse farthest-corner at left top, #F0F8FF 0%, #E6E6FA 8%, #D3D3D3 25%, #696969 62.5%, #696969 100%);
+}
+
+    .premium_card.advanced::before {
+        background: linear-gradient(white, white) padding-box, linear-gradient(135deg, #E6E8FA, #C0C0C0) border-box;
+    }
+
+    .premium_card.advanced .card_title {
+        color: #ffffff;
+    }
+
+/* Gói Nâng Cao (Vàng - Gold, class 'premium') */
+.premium_card.premium {
+    background: radial-gradient(ellipse farthest-corner at right bottom, #FEDB37 0%, #FDB931 8%, #9f7928 30%, #8A6E2F 40%, transparent 80%), radial-gradient(ellipse farthest-corner at left top, #FFFFFF 0%, #FFFFAC 8%, #D1B464 25%, #5d4a1f 62.5%, #5d4a1f 100%);
+}
+
+    .premium_card.premium::before {
+        background: linear-gradient(white, white) padding-box, linear-gradient(135deg, #FFECB3, #FFD700) border-box;
+    }
+
+    .premium_card.premium .card_title {
+        color: #ffffff;
+    }
+
+
+/* ============================
+    Responsive design
+============================ */
+@media (max-width: 1300px) {
+    /* Khi màn hình nhỏ hơn 1300px, chuyển sang 2 cột */
+    .premium_cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 1024px) {
+    .premium_cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .premium_cards {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .blur_box {
+        max-width: 90%;
+    }
+}
